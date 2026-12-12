@@ -79,6 +79,7 @@ namespace nzsl
 			void BuildArraySizeIntrinsic(const Ast::IntrinsicExpression& node);
 			void BuildAtomicIntrinsic(const Ast::IntrinsicExpression& node);
 			void BuildAtomic2Intrinsic(const Ast::IntrinsicExpression& node);
+			void BuildBitcastIntrinsic(const Ast::IntrinsicExpression& node);
 			void BuildControlBarrierIntrinsic(const Ast::IntrinsicExpression& node);
 			void BuildMemoryBarrierIntrinsic(const Ast::IntrinsicExpression& node);
 			void BuildSelectIntrinsic(const Ast::IntrinsicExpression& node);

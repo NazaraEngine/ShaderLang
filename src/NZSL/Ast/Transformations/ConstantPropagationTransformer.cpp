@@ -620,6 +620,9 @@ namespace nzsl::Ast
 			case IntrinsicType::ArcTan:
 			case IntrinsicType::ArcTan2:
 			case IntrinsicType::ArcTanh:
+			case IntrinsicType::BitcastFloat32:
+			case IntrinsicType::BitcastInt32:
+			case IntrinsicType::BitcastUInt32:
 			case IntrinsicType::Ceil:
 			case IntrinsicType::Clamp:
 			case IntrinsicType::Clamp01:
@@ -673,6 +676,7 @@ namespace nzsl::Ast
 			case IntrinsicType::AtomicOr:
 			case IntrinsicType::AtomicSub:
 			case IntrinsicType::AtomicXor:
+			case IntrinsicType::BitcastSelector: //< Not a real intrinsic
 			//case IntrinsicType::ControlBarrierSubgroup:
 			case IntrinsicType::ControlBarrierWorkgroup:
 			//case IntrinsicType::ControlAndMemoryBarrierSubgroup:

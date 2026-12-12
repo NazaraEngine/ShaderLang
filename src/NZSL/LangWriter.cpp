@@ -1363,6 +1363,12 @@ namespace nzsl
 				break;
 			}
 
+			// Bitcast
+			case Ast::IntrinsicType::BitcastSelector: throw std::runtime_error("unexpected bitcast selector intrinsic");
+			case Ast::IntrinsicType::BitcastFloat32: Append("bitcast[f32]"); break;
+			case Ast::IntrinsicType::BitcastInt32:   Append("bitcast[i32]"); break;
+			case Ast::IntrinsicType::BitcastUInt32:  Append("bitcast[u32]"); break;
+
 			// Method intrinsics
 			case Ast::IntrinsicType::ArraySize:
 				assert(!node.parameters.empty());

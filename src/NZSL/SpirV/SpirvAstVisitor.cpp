@@ -1426,12 +1426,12 @@ namespace nzsl
 	{
 		NazaraAssert(node.parameters.size() == 3);
 
-		const Ast::ExpressionType& parameter1Type = ResolveAlias(EnsureExpressionType(*node.parameters[0]));
-		NazaraAssert(IsPrimitiveType(parameter1Type));
+		const Ast::ExpressionType& parameterType = ResolveAlias(EnsureExpressionType(*node.parameters[0]));
+		NazaraAssert(IsPrimitiveType(parameterType));
 
-		std::uint32_t resultTypeId = m_writer.GetTypeId(parameter1Type);
+		std::uint32_t resultTypeId = m_writer.GetTypeId(parameterType);
 
-		[[maybe_unused]] Ast::PrimitiveType basicType = std::get<Ast::PrimitiveType>(parameter1Type);
+		[[maybe_unused]] Ast::PrimitiveType basicType = std::get<Ast::PrimitiveType>(parameterType);
 
 		std::uint32_t parameterPointer = EvaluatePointer(*node.parameters[0]);
 		std::uint32_t value = EvaluateExpression(*node.parameters[1]);
@@ -1460,6 +1460,21 @@ namespace nzsl
 		HandleSourceLocation(node.sourceLocation);
 
 		m_currentBlock->Append(op, resultTypeId, resultId, parameterPointer, scopeId, semanticsId, semanticsId, value, comparator);
+
+		PushResultId(resultId);
+	}
+
+	void SpirvAstVisitor::BuildBitcastIntrinsic(const Ast::IntrinsicExpression& node)
+	{
+		NazaraAssert(node.parameters.size() == 1);
+
+		std::uint32_t resultTypeId = m_writer.GetTypeId(ResolveAlias(EnsureExpressionType(node)));
+		std::uint32_t operand = EvaluateExpression(*node.parameters[0]);
+
+		std::uint32_t resultId = m_writer.AllocateResultId();
+
+		HandleSourceLocation(node.sourceLocation);
+		m_currentBlock->Append(SpirvOp::OpBitcast, resultTypeId, resultId, operand);
 
 		PushResultId(resultId);
 	}

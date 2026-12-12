@@ -17,6 +17,7 @@ namespace nzsl::Version
 
 	// Features
 	constexpr std::uint32_t Atomics = Build(1, 2, 0);
+	constexpr std::uint32_t Bitcast = Build(1, 2, 0);
 	constexpr std::uint32_t ImplicitTypes = Build(1, 1, 0);
 	constexpr std::uint32_t TypeConstants = Build(1, 1, 0);
 	constexpr std::uint32_t UntypedLiterals = Build(1, 1, 0);

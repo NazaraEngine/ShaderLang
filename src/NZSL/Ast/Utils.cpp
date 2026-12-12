@@ -247,12 +247,6 @@ namespace nzsl::Ast
 		// return type attribution
 		switch (intrinsicData.returnType)
 		{
-			case ReturnType::None:
-				return NoType{};
-
-			case ReturnType::Bool:
-				return PrimitiveType::Boolean;
-
 			case ReturnType::Param0AsBool:
 			{
 				const ExpressionType* expressionType = (parameterTypes[0]) ? &*parameterTypes[0] : GetExpressionType(*intrinsicExpr.parameters[0]);
@@ -266,6 +260,66 @@ namespace nzsl::Ast
 				{
 					VectorType vecType = std::get<VectorType>(paramType);
 					vecType.type = PrimitiveType::Boolean;
+
+					return vecType;
+				}
+				else
+					throw AstInternalError{ intrinsicExpr.sourceLocation, fmt::format("intrinsic {} first parameter is not a primitive nor vector", intrinsicData.name) };
+			}
+
+			case ReturnType::Param0AsFloat32:
+			{
+				const ExpressionType* expressionType = (parameterTypes[0]) ? &*parameterTypes[0] : GetExpressionType(*intrinsicExpr.parameters[0]);
+				if (!expressionType)
+					return std::nullopt; //< unresolved type
+
+				const ExpressionType& paramType = ResolveAlias(*expressionType);
+				if (IsPrimitiveType(paramType))
+					return PrimitiveType::Float32;
+				else if (IsVectorType(paramType))
+				{
+					VectorType vecType = std::get<VectorType>(paramType);
+					vecType.type = PrimitiveType::Float32;
+
+					return vecType;
+				}
+				else
+					throw AstInternalError{ intrinsicExpr.sourceLocation, fmt::format("intrinsic {} first parameter is not a primitive nor vector", intrinsicData.name) };
+			}
+
+			case ReturnType::Param0AsInt32:
+			{
+				const ExpressionType* expressionType = (parameterTypes[0]) ? &*parameterTypes[0] : GetExpressionType(*intrinsicExpr.parameters[0]);
+				if (!expressionType)
+					return std::nullopt; //< unresolved type
+
+				const ExpressionType& paramType = ResolveAlias(*expressionType);
+				if (IsPrimitiveType(paramType))
+					return PrimitiveType::Int32;
+				else if (IsVectorType(paramType))
+				{
+					VectorType vecType = std::get<VectorType>(paramType);
+					vecType.type = PrimitiveType::Int32;
+
+					return vecType;
+				}
+				else
+					throw AstInternalError{ intrinsicExpr.sourceLocation, fmt::format("intrinsic {} first parameter is not a primitive nor vector", intrinsicData.name) };
+			}
+
+			case ReturnType::Param0AsUInt32:
+			{
+				const ExpressionType* expressionType = (parameterTypes[0]) ? &*parameterTypes[0] : GetExpressionType(*intrinsicExpr.parameters[0]);
+				if (!expressionType)
+					return std::nullopt; //< unresolved type
+
+				const ExpressionType& paramType = ResolveAlias(*expressionType);
+				if (IsPrimitiveType(paramType))
+					return PrimitiveType::UInt32;
+				else if (IsVectorType(paramType))
+				{
+					VectorType vecType = std::get<VectorType>(paramType);
+					vecType.type = PrimitiveType::UInt32;
 
 					return vecType;
 				}
@@ -396,8 +450,12 @@ namespace nzsl::Ast
 				return vecType.type;
 			}
 
-			case ReturnType::U32:
-				return PrimitiveType::UInt32;
+			// Types
+			case ReturnType::None:    return NoType{};
+			case ReturnType::Bool:    return PrimitiveType::Boolean;
+			case ReturnType::Float32: return PrimitiveType::Float32;
+			case ReturnType::Int32:   return PrimitiveType::Int32;
+			case ReturnType::UInt32:  return PrimitiveType::UInt32;
 		}
 
 		return std::nullopt;

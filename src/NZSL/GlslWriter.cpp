@@ -2246,7 +2246,101 @@ namespace nzsl
 			case Ast::IntrinsicType::TextureWrite:                     Append("imageStore");            break;
 			case Ast::IntrinsicType::Trunc:                            Append("trunc");                 break;
 
+			case Ast::IntrinsicType::BitcastFloat32:
+			case Ast::IntrinsicType::BitcastInt32:
+			case Ast::IntrinsicType::BitcastUInt32:
+			{
+				const Ast::ExpressionType& firstParamType = ResolveAlias(EnsureExpressionType(*node.parameters[0]));
+				Ast::PrimitiveType primitiveType;
+				if (IsVectorType(firstParamType))
+					primitiveType = std::get<Ast::VectorType>(firstParamType).type;
+				else if (IsPrimitiveType(firstParamType))
+					primitiveType = std::get<Ast::PrimitiveType>(firstParamType);
+				else
+					throw std::runtime_error("unexpected parameter that isn't vector nor primitive on bitcast");
+
+				switch (node.intrinsic)
+				{
+					case Ast::IntrinsicType::BitcastFloat32:
+					{
+						switch (primitiveType)
+						{
+							case Ast::PrimitiveType::Float32:
+								node.parameters[0]->Visit(*this);
+								return;
+
+							case Ast::PrimitiveType::Int32:
+								Append("intBitsToFloat");
+								break;
+
+							case Ast::PrimitiveType::UInt32:
+								Append("uintBitsToFloat");
+								break;
+
+							default:
+								throw std::runtime_error("unexpected input type on bitcast to f32");
+						}
+						break;
+					}
+
+					case Ast::IntrinsicType::BitcastInt32:
+					{
+						switch (primitiveType)
+						{
+							case Ast::PrimitiveType::Float32:
+								Append("floatBitsToInt");
+								break;
+
+							case Ast::PrimitiveType::Int32:
+								node.parameters[0]->Visit(*this);
+								return;
+
+							case Ast::PrimitiveType::UInt32:
+								AppendArray(*node.cachedExpressionType);
+								Append("(");
+								node.parameters[0]->Visit(*this);
+								Append(")");
+								return;
+
+							default:
+								throw std::runtime_error("unexpected input type on bitcast to i32");
+						}
+						break;
+					}
+
+					case Ast::IntrinsicType::BitcastUInt32:
+					{
+						switch (primitiveType)
+						{
+							case Ast::PrimitiveType::Float32:
+								Append("floatBitsToUint");
+								break;
+
+							case Ast::PrimitiveType::Int32:
+								AppendArray(*node.cachedExpressionType);
+								Append("(");
+								node.parameters[0]->Visit(*this);
+								Append(")");
+								return;
+
+							case Ast::PrimitiveType::UInt32:
+								node.parameters[0]->Visit(*this);
+								return;
+
+							default:
+								throw std::runtime_error("unexpected input type on bitcast to u32");
+						}
+						break;
+					}
+
+					default:
+						NAZARA_UNREACHABLE();
+				}
+				break;
+			}
+
 			// Unsupported intrinsic (should have been transformed before)
+			case Ast::IntrinsicType::BitcastSelector:
 			case Ast::IntrinsicType::Clamp01:
 				throw std::runtime_error("unexpected intrinsic that should have been transformed before");
 

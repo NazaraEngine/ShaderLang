@@ -3282,4 +3282,244 @@ fn main()
       OpReturn
       OpFunctionEnd)", {}, {}, true);
 	}
+
+	WHEN("testing bitcast intrinsic")
+	{
+		std::string_view nzslSource = R"(
+[nzsl("1.2")]
+module;
+
+[entry(frag)]
+fn main()
+{
+	let f: f32 = 1.0;
+	let i: i32 = 1;
+	let u: u32 = 1;
+
+	let f2f = bitcast[f32](f);
+	let f2i = bitcast[i32](f);
+	let f2u = bitcast[u32](f);
+
+	let i2f = bitcast[f32](i);
+	let i2i = bitcast[i32](i);
+	let i2u = bitcast[u32](i);
+
+	let u2f = bitcast[f32](u);
+	let u2i = bitcast[i32](u);
+	let u2u = bitcast[u32](u);
+
+	let vf = vec2(f, f);
+	let vi = vec3(i, i, i);
+	let vu = vec4(u, u, u, u);
+	
+	let f2f = bitcast[f32](vf);
+	let f2i = bitcast[i32](vf);
+	let f2u = bitcast[u32](vf);
+
+	let i2f = bitcast[f32](vi);
+	let i2i = bitcast[i32](vi);
+	let i2u = bitcast[u32](vi);
+
+	let u2f = bitcast[f32](vu);
+	let u2i = bitcast[i32](vu);
+	let u2u = bitcast[u32](vu);
+
+}
+)";
+
+		nzsl::Ast::ModulePtr shaderModule = nzsl::Parse(nzslSource);
+		ResolveModule(*shaderModule);
+
+		ExpectGLSL(*shaderModule, R"(
+void main()
+{
+	float f = 1.0;
+	int i = 1;
+	uint u = 1u;
+	float f2f = f;
+	int f2i = floatBitsToInt(f);
+	uint f2u = floatBitsToUint(f);
+	float i2f = intBitsToFloat(i);
+	int i2i = i;
+	uint i2u = uint(i);
+	float u2f = uintBitsToFloat(u);
+	int u2i = int(u);
+	uint u2u = u;
+	vec2 vf = vec2(f, f);
+	ivec3 vi = ivec3(i, i, i);
+	uvec4 vu = uvec4(u, u, u, u);
+	vec2 f2f_2 = vf;
+	ivec2 f2i_2 = floatBitsToInt(vf);
+	uvec2 f2u_2 = floatBitsToUint(vf);
+	vec3 i2f_2 = intBitsToFloat(vi);
+	ivec3 i2i_2 = vi;
+	uvec3 i2u_2 = uvec3(vi);
+	vec4 u2f_2 = uintBitsToFloat(vu);
+	ivec4 u2i_2 = ivec4(vu);
+	uvec4 u2u_2 = vu;
+}
+)");
+
+		ExpectNZSL(*shaderModule, R"(
+[entry(frag)]
+fn main()
+{
+	let f: f32 = 1.0;
+	let i: i32 = 1;
+	let u: u32 = 1;
+	let f2f: f32 = bitcast[f32](f);
+	let f2i: i32 = bitcast[i32](f);
+	let f2u: u32 = bitcast[u32](f);
+	let i2f: f32 = bitcast[f32](i);
+	let i2i: i32 = bitcast[i32](i);
+	let i2u: u32 = bitcast[u32](i);
+	let u2f: f32 = bitcast[f32](u);
+	let u2i: i32 = bitcast[i32](u);
+	let u2u: u32 = bitcast[u32](u);
+	let vf: vec2[f32] = vec2[f32](f, f);
+	let vi: vec3[i32] = vec3[i32](i, i, i);
+	let vu: vec4[u32] = vec4[u32](u, u, u, u);
+	let f2f: vec2[f32] = bitcast[f32](vf);
+	let f2i: vec2[i32] = bitcast[i32](vf);
+	let f2u: vec2[u32] = bitcast[u32](vf);
+	let i2f: vec3[f32] = bitcast[f32](vi);
+	let i2i: vec3[i32] = bitcast[i32](vi);
+	let i2u: vec3[u32] = bitcast[u32](vi);
+	let u2f: vec4[f32] = bitcast[f32](vu);
+	let u2i: vec4[i32] = bitcast[i32](vu);
+	let u2u: vec4[u32] = bitcast[u32](vu);
+}
+)");
+
+		ExpectSPIRV(*shaderModule, R"(
+  %1 = OpTypeVoid
+  %2 = OpTypeFunction %1
+  %3 = OpTypeFloat 32
+  %4 = OpConstant %3 f32(1)
+  %5 = OpTypePointer StorageClass(Function) %3
+  %6 = OpTypeInt 32 1
+  %7 = OpConstant %6 i32(1)
+  %8 = OpTypePointer StorageClass(Function) %6
+  %9 = OpTypeInt 32 0
+ %10 = OpConstant %9 u32(1)
+ %11 = OpTypePointer StorageClass(Function) %9
+ %12 = OpTypeVector %3 2
+ %13 = OpTypePointer StorageClass(Function) %12
+ %14 = OpTypeVector %6 3
+ %15 = OpTypePointer StorageClass(Function) %14
+ %16 = OpTypeVector %9 4
+ %17 = OpTypePointer StorageClass(Function) %16
+ %18 = OpTypeVector %6 2
+ %19 = OpTypePointer StorageClass(Function) %18
+ %20 = OpTypeVector %9 2
+ %21 = OpTypePointer StorageClass(Function) %20
+ %22 = OpTypeVector %3 3
+ %23 = OpTypePointer StorageClass(Function) %22
+ %24 = OpTypeVector %9 3
+ %25 = OpTypePointer StorageClass(Function) %24
+ %26 = OpTypeVector %3 4
+ %27 = OpTypePointer StorageClass(Function) %26
+ %28 = OpTypeVector %6 4
+ %29 = OpTypePointer StorageClass(Function) %28
+ %30 = OpFunction %1 FunctionControl(0) %2
+ %31 = OpLabel
+ %32 = OpVariable %5 StorageClass(Function)
+ %33 = OpVariable %8 StorageClass(Function)
+ %34 = OpVariable %11 StorageClass(Function)
+ %35 = OpVariable %5 StorageClass(Function)
+ %36 = OpVariable %8 StorageClass(Function)
+ %37 = OpVariable %11 StorageClass(Function)
+ %38 = OpVariable %5 StorageClass(Function)
+ %39 = OpVariable %8 StorageClass(Function)
+ %40 = OpVariable %11 StorageClass(Function)
+ %41 = OpVariable %5 StorageClass(Function)
+ %42 = OpVariable %8 StorageClass(Function)
+ %43 = OpVariable %11 StorageClass(Function)
+ %44 = OpVariable %13 StorageClass(Function)
+ %45 = OpVariable %15 StorageClass(Function)
+ %46 = OpVariable %17 StorageClass(Function)
+ %47 = OpVariable %13 StorageClass(Function)
+ %48 = OpVariable %19 StorageClass(Function)
+ %49 = OpVariable %21 StorageClass(Function)
+ %50 = OpVariable %23 StorageClass(Function)
+ %51 = OpVariable %15 StorageClass(Function)
+ %52 = OpVariable %25 StorageClass(Function)
+ %53 = OpVariable %27 StorageClass(Function)
+ %54 = OpVariable %29 StorageClass(Function)
+ %55 = OpVariable %17 StorageClass(Function)
+       OpStore %32 %4
+       OpStore %33 %7
+       OpStore %34 %10
+ %56 = OpLoad %3 %32
+ %57 = OpBitcast %3 %56
+       OpStore %35 %57
+ %58 = OpLoad %3 %32
+ %59 = OpBitcast %6 %58
+       OpStore %36 %59
+ %60 = OpLoad %3 %32
+ %61 = OpBitcast %9 %60
+       OpStore %37 %61
+ %62 = OpLoad %6 %33
+ %63 = OpBitcast %3 %62
+       OpStore %38 %63
+ %64 = OpLoad %6 %33
+ %65 = OpBitcast %6 %64
+       OpStore %39 %65
+ %66 = OpLoad %6 %33
+ %67 = OpBitcast %9 %66
+       OpStore %40 %67
+ %68 = OpLoad %9 %34
+ %69 = OpBitcast %3 %68
+       OpStore %41 %69
+ %70 = OpLoad %9 %34
+ %71 = OpBitcast %6 %70
+       OpStore %42 %71
+ %72 = OpLoad %9 %34
+ %73 = OpBitcast %9 %72
+       OpStore %43 %73
+ %74 = OpLoad %3 %32
+ %75 = OpLoad %3 %32
+ %76 = OpCompositeConstruct %12 %74 %75
+       OpStore %44 %76
+ %77 = OpLoad %6 %33
+ %78 = OpLoad %6 %33
+ %79 = OpLoad %6 %33
+ %80 = OpCompositeConstruct %14 %77 %78 %79
+       OpStore %45 %80
+ %81 = OpLoad %9 %34
+ %82 = OpLoad %9 %34
+ %83 = OpLoad %9 %34
+ %84 = OpLoad %9 %34
+ %85 = OpCompositeConstruct %16 %81 %82 %83 %84
+       OpStore %46 %85
+ %86 = OpLoad %12 %44
+ %87 = OpBitcast %12 %86
+       OpStore %47 %87
+ %88 = OpLoad %12 %44
+ %89 = OpBitcast %18 %88
+       OpStore %48 %89
+ %90 = OpLoad %12 %44
+ %91 = OpBitcast %20 %90
+       OpStore %49 %91
+ %92 = OpLoad %14 %45
+ %93 = OpBitcast %22 %92
+       OpStore %50 %93
+ %94 = OpLoad %14 %45
+ %95 = OpBitcast %14 %94
+       OpStore %51 %95
+ %96 = OpLoad %14 %45
+ %97 = OpBitcast %24 %96
+       OpStore %52 %97
+ %98 = OpLoad %16 %46
+ %99 = OpBitcast %26 %98
+       OpStore %53 %99
+%100 = OpLoad %16 %46
+%101 = OpBitcast %28 %100
+       OpStore %54 %101
+%102 = OpLoad %16 %46
+%103 = OpBitcast %16 %102
+       OpStore %55 %103
+       OpReturn
+       OpFunctionEnd)", {}, {}, true);
+	}
 }

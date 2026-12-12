@@ -160,7 +160,7 @@ namespace nzsl::Ast
 
 	enum class IntrinsicType
 	{
-		// Next free index: 91
+		// Next free index: 94
 		Abs                               = 31,
 		All                               = 48,
 		Any                               = 49,
@@ -181,6 +181,10 @@ namespace nzsl::Ast
 		AtomicOr                          = 71,
 		AtomicSub                         = 72,
 		AtomicXor                         = 73,
+		BitcastSelector                   = 91,
+		BitcastFloat32                    = 92,
+		BitcastInt32                      = 93,
+		BitcastUInt32                     = 94,
 		//ControlBarrierSubgroup            = 74,
 		ControlBarrierWorkgroup           = 75,
 		//ControlAndMemoryBarrierSubgroup   = 76,

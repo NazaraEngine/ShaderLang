@@ -223,9 +223,10 @@ namespace nzsl::LangData
 
 		enum class ReturnType
 		{
-			None,               // ()
-			Bool,               // bool
 			Param0AsBool,       // Boolean or vector of booleans of the same size of the first parameter
+			Param0AsFloat32,    // Boolean or vector of f32 of the same size of the first parameter
+			Param0AsInt32,      // Boolean or vector of i32 of the same size of the first parameter
+			Param0AsUInt32,     // Boolean or vector of u32 of the same size of the first parameter
 			Param0SampledValue, // Assuming first parameter is a sampler, this represents the return type of a Sample operation on it
 			Param0TextureSize,  // Assuming first parameter is a sampler or a texture, this represents the integer type holding its dimensions (array layer count as last component)
 			Param0TextureValue, // Assuming first parameter is a texture, this represents the return type of a Read operation on it
@@ -233,7 +234,13 @@ namespace nzsl::LangData
 			Param0Type,         // Same type as the first parameter (after same type resolving)
 			Param0VecComponent, // Assuming first parameter is a vector, this represents the component type of this vector
 			Param1Type,         // Same type as the second parameter (after same type resolving)
-			U32                 // u32
+
+			// Types
+			None,               // ()
+			Bool,               // bool
+			Float32,            // f32
+			Int32,              // i32
+			UInt32              // u32
 		};
 
 		struct IntrinsicData
@@ -289,7 +296,7 @@ namespace nzsl::LangData
 			{ Ast::IntrinsicType::ArcTan,                            Build("atan",                              false, ReturnType::Param0Type,         Params<ParameterType::FValVec1632>{}) },
 			{ Ast::IntrinsicType::ArcTan2,                           Build("atan2",                             false, ReturnType::Param0Type,         Params<ParameterType::FValVec1632, ParameterType::FValVec1632, ParameterType::SameType>{}) },
 			{ Ast::IntrinsicType::ArcTanh,                           Build("atanh",                             false, ReturnType::Param0Type,         Params<ParameterType::FValVec1632>{}) },
-			{ Ast::IntrinsicType::ArraySize,                         Build("arraySize",                         true,  ReturnType::U32,                Params<ParameterType::ArrayDyn>{}) },
+			{ Ast::IntrinsicType::ArraySize,                         Build("arraySize",                         true,  ReturnType::UInt32,             Params<ParameterType::ArrayDyn>{}) },
 			{ Ast::IntrinsicType::AtomicAdd,                         Build("atomicAdd",                         false, ReturnType::Param0Type,         Params<ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::SameType>{}, {}, Version::Atomics) },
 			{ Ast::IntrinsicType::AtomicAnd,                         Build("atomicAnd",                         false, ReturnType::Param0Type,         Params<ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::SameType>{}, {}, Version::Atomics) },
 			{ Ast::IntrinsicType::AtomicCompareExchange,             Build("atomicCompareExchange",             false, ReturnType::Param0Type,         Params<ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::SameType>{}, {}, Version::Atomics) },
@@ -299,6 +306,9 @@ namespace nzsl::LangData
 			{ Ast::IntrinsicType::AtomicOr,                          Build("atomicOr",                          false, ReturnType::Param0Type,         Params<ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::SameType>{}, {}, Version::Atomics) },
 			{ Ast::IntrinsicType::AtomicSub,                         Build("atomicSub",                         false, ReturnType::Param0Type,         Params<ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::SameType>{}, {}, Version::Atomics) },
 			{ Ast::IntrinsicType::AtomicXor,                         Build("atomicXor",                         false, ReturnType::Param0Type,         Params<ParameterType::IntegerScalar, ParameterType::IntegerScalar, ParameterType::SameType>{}, {}, Version::Atomics) },
+			{ Ast::IntrinsicType::BitcastFloat32,                    Build("bitcastf32",                        true,  ReturnType::Param0AsFloat32,    Params<ParameterType::NumericalVec>{}) },
+			{ Ast::IntrinsicType::BitcastInt32,                      Build("bitcasti32",                        true,  ReturnType::Param0AsInt32,      Params<ParameterType::NumericalVec>{}) },
+			{ Ast::IntrinsicType::BitcastUInt32,                     Build("bitcastu32",                        true,  ReturnType::Param0AsUInt32,     Params<ParameterType::NumericalVec>{}) },
 			//{ Ast::IntrinsicType::ControlAndMemoryBarrierSubgroup,   Build("subgroupBarrierWithMemory",         false, ReturnType::None,               Params<>{}, {}, Version::Atomics) },
 			{ Ast::IntrinsicType::ControlAndMemoryBarrierWorkgroup,  Build("workgroupBarrierWithMemory",        false, ReturnType::None,               Params<>{}, {}, Version::Atomics) },
 			//{ Ast::IntrinsicType::ControlBarrierSubgroup,            Build("subgroupBarrier",                   false, ReturnType::None,               Params<>{}, {}, Version::Atomics) },

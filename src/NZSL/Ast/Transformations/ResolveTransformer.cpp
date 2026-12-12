@@ -995,6 +995,15 @@ namespace nzsl::Ast
 				RegisterBuiltinIntrinsic(std::string(data.name), intrinsic);
 		}
 
+		// FIXME: Handle this in a better way
+		if (m_states->currentModule->metadata->langVersion >= Version::Bitcast)
+		{
+			RegisterBuiltinIntrinsic("bitcast", IntrinsicType::BitcastSelector);
+			RegisterBuiltinIntrinsic("bitcast#f32", IntrinsicType::BitcastFloat32);
+			RegisterBuiltinIntrinsic("bitcast#i32", IntrinsicType::BitcastInt32);
+			RegisterBuiltinIntrinsic("bitcast#u32", IntrinsicType::BitcastUInt32);
+		}
+
 		// Constants
 		for (const auto& [constantName, data] : LangData::s_constants)
 			RegisterConstant(std::string(constantName.data()), TransformerContext::ConstantData{ States::MainModule, data.value }, data.constantIndex, {});
@@ -1755,7 +1764,41 @@ namespace nzsl::Ast
 
 		ExpressionType resolvedExprType = ResolveAlias(*exprType);
 
-		if (IsTypeExpression(resolvedExprType))
+		if (IsIntrinsicFunctionType(resolvedExprType))
+		{
+			IntrinsicType intrinsic = std::get<IntrinsicFunctionType>(resolvedExprType).intrinsic;
+
+			switch (intrinsic)
+			{
+				case IntrinsicType::BitcastSelector:
+				{
+					if (accessIndexExpr.indices.size() != 1)
+						throw CompilerIntrinsicSpecializationTooManyParametersError{ accessIndexExpr.sourceLocation, 1, Nz::SafeCast<std::uint32_t>(accessIndexExpr.indices.size()) };
+
+					ExpressionPtr& indexExpr = accessIndexExpr.indices[0];
+					const ExpressionType* indexExprType = GetExpressionType(*indexExpr);
+					if (!indexExprType)
+						return DontVisitChildren{}; //< unresolved
+
+					ExpressionType resolvedType = ResolveType(*indexExprType, true, accessIndexExpr.sourceLocation);
+					if (!IsPrimitiveType(resolvedType))
+						throw CompilerIntrinsicSpecializationExpectError{ accessIndexExpr.sourceLocation, "numerical primitive", 0 };
+
+					PrimitiveType primitive = std::get<PrimitiveType>(resolvedType);
+
+					std::string intrinsicSignature = fmt::format("bitcast#{}", Ast::ToString(primitive));
+					const TransformerContext::IdentifierData* identifierData = FindIdentifier(intrinsicSignature);
+					if (!identifierData)
+						throw CompilerIntrinsicSpecializationExpectError{ accessIndexExpr.sourceLocation, "numerical primitive", 0 };
+
+					return ReplaceExpression{ HandleIdentifier(identifierData, accessIndexExpr.sourceLocation) };
+				}
+
+				default:
+					throw CompilerIntrinsicNotSpecializedError{ accessIndexExpr.sourceLocation, Nz::Retrieve(LangData::s_intrinsicData, intrinsic).name };
+			}
+		}
+		else if (IsTypeExpression(resolvedExprType))
 		{
 			std::size_t typeIndex = std::get<Type>(resolvedExprType).typeIndex;
 			const auto& typeData = m_context->types.Retrieve(typeIndex, accessIndexExpr.sourceLocation);
@@ -2031,13 +2074,15 @@ namespace nzsl::Ast
 
 			std::size_t targetIntrinsicId = identifierValExpr.identifierIndex;
 
+			const auto& intrinsicData = m_context->intrinsics.Retrieve(targetIntrinsicId, callFuncExpr.sourceLocation);
+
 			std::vector<ExpressionPtr> parameters;
 			parameters.reserve(callFuncExpr.parameters.size());
 
 			for (auto& parameter : callFuncExpr.parameters)
 				parameters.push_back(std::move(parameter.expr));
 
-			ExpressionPtr intrinsic = ShaderBuilder::Intrinsic(m_context->intrinsics.Retrieve(targetIntrinsicId, callFuncExpr.sourceLocation).type, std::move(parameters));
+			ExpressionPtr intrinsic = ShaderBuilder::Intrinsic(intrinsicData.type, std::move(parameters));
 			intrinsic->sourceLocation = callFuncExpr.sourceLocation;
 			HandleExpression(intrinsic);
 
