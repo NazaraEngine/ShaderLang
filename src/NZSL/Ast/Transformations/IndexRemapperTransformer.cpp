@@ -31,6 +31,7 @@ namespace nzsl::Ast
 	{
 		const IndexRemapperTransformer::Options* options;
 		std::unordered_map<std::pair<IdentifierType, std::size_t>, std::size_t, NAZARA_ANONYMOUS_NAMESPACE_PREFIX(PairHasher)> newIndices;
+		std::vector<DeclareFunctionStatement*> pendingFunctions;
 	};
 
 	void IndexRemapperTransformer::Remap(StatementPtr& statement, const Options& options)
@@ -42,6 +43,25 @@ namespace nzsl::Ast
 		m_context = &context;
 
 		HandleStatement(statement);
+
+		for (DeclareFunctionStatement* declareFunctionNode : m_context->pendingFunctions)
+		{
+			// We have to handle parameters before handling the function statements
+			for (auto& parameter : declareFunctionNode->parameters)
+			{
+				if (parameter.varIndex)
+				{
+					std::size_t newVarIndex = m_context->options->indexGenerator(IdentifierType::Variable, *parameter.varIndex);
+					UniqueInsert(m_context->newIndices, { IdentifierType::Variable, *parameter.varIndex }, newVarIndex);
+					parameter.varIndex = newVarIndex;
+				}
+				else
+					parameter.varIndex = m_context->options->indexGenerator(IdentifierType::Variable, std::numeric_limits<std::size_t>::max());
+			}
+
+			for (auto& statementPtr : declareFunctionNode->statements)
+				HandleStatement(statementPtr);
+		}
 	}
 
 	void IndexRemapperTransformer::Transform(ExpressionType& expressionType, const SourceLocation& sourceLocation)
@@ -169,19 +189,6 @@ namespace nzsl::Ast
 	{
 		NAZARA_USE_ANONYMOUS_NAMESPACE
 
-		// We have to handle parameters before handling the function statements
-		for (auto& parameter : node.parameters)
-		{
-			if (parameter.varIndex)
-			{
-				std::size_t newVarIndex = m_context->options->indexGenerator(IdentifierType::Variable, *parameter.varIndex);
-				UniqueInsert(m_context->newIndices, { IdentifierType::Variable, *parameter.varIndex }, newVarIndex);
-				parameter.varIndex = newVarIndex;
-			}
-			else
-				parameter.varIndex = m_context->options->indexGenerator(IdentifierType::Variable, std::numeric_limits<std::size_t>::max());
-		}
-
 		if (node.funcIndex)
 		{
 			std::size_t newFuncIndex = m_context->options->indexGenerator(IdentifierType::Function, *node.funcIndex);
@@ -191,7 +198,10 @@ namespace nzsl::Ast
 		else if (m_context->options->forceIndexGeneration)
 			node.funcIndex = m_context->options->indexGenerator(IdentifierType::Function, std::numeric_limits<std::size_t>::max());
 
-		return VisitChildren{};
+		// Functions have to be processed in a second pass since a function may call a not yet declared function
+		m_context->pendingFunctions.push_back(&node);
+
+		return DontVisitChildren{};
 	}
 
 	auto IndexRemapperTransformer::Transform(DeclareOptionStatement&& node) -> StatementTransformation

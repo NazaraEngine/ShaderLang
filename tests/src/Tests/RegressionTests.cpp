@@ -1,4 +1,5 @@
 #include <Tests/ShaderUtils.hpp>
+#include <NZSL/FilesystemModuleResolver.hpp>
 #include <NZSL/ShaderBuilder.hpp>
 #include <NZSL/Parser.hpp>
 #include <catch2/catch_test_macros.hpp>
@@ -698,5 +699,75 @@ void main()
 %11 = OpVariable %8 StorageClass(Function)
       OpReturn
       OpFunctionEnd)", {}, {}, true);
+	}
+	
+
+	SECTION("Remapping indices bug")
+	{
+		// Bug found by @SirLynix when importing a precompiled module containing a function calling a function declared later
+		// This happened because the IndexRemapperTransformed didn't process function statements in a second pass
+		std::string_view moduleSource = R"(
+[nzsl("1.2")]
+module Imported;
+
+[export]
+fn foo() -> vec3[f32]
+{
+	return bar().xxx;
+}
+
+fn bar() -> f32
+{
+	return 42.0;
+}
+)";
+
+		nzsl::Ast::ResolveTransformer transformer;
+
+		nzsl::Ast::ModulePtr importedModule = nzsl::Parse(moduleSource);
+		{
+			nzsl::Ast::TransformerContext context;
+			context.partialCompilation = true;
+
+			transformer.Transform(*importedModule, context);
+		}
+
+		std::string_view nzslSource = R"(
+[nzsl("1.2")]
+module;
+
+import Imported;
+
+[entry(frag)]
+fn main()
+{
+	Imported.foo();
+}
+
+fn baz() -> vec3[f32]
+{
+	// Will be called instead of bar
+	return (42.0).xxx;
+}
+)";
+
+		auto moduleResolver = std::make_shared<nzsl::FilesystemModuleResolver>();
+		moduleResolver->RegisterModule(importedModule);
+
+		nzsl::Ast::ResolveTransformer::Options resolverOptions;
+		resolverOptions.moduleResolver = moduleResolver;
+
+		ResolveOptions resolveOptions;
+		resolveOptions.identifierResolverOptions = &resolverOptions;
+
+		nzsl::Ast::ModulePtr nzslModule = nzsl::Parse(nzslSource);
+		{
+			nzsl::Ast::TransformerContext context;
+			context.partialCompilation = true;
+
+			transformer.Transform(*nzslModule, context);
+		}
+
+		ResolveModule(*nzslModule, resolveOptions);
 	}
 }
