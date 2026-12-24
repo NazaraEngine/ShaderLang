@@ -59,8 +59,7 @@ namespace nzsl::Ast
 					parameter.varIndex = m_context->options->indexGenerator(IdentifierType::Variable, std::numeric_limits<std::size_t>::max());
 			}
 
-			for (auto& statementPtr : declareFunctionNode->statements)
-				HandleStatement(statementPtr);
+			HandleChildren(*declareFunctionNode);
 		}
 	}
 
