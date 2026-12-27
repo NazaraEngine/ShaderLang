@@ -529,33 +529,45 @@ namespace nzsl
 
 	void SpirvAstVisitor::Visit(Ast::CallFunctionExpression& node)
 	{
-		std::size_t functionIndex = std::get<Ast::FunctionType>(*GetExpressionType(*node.targetFunction)).funcIndex;
-
-		const auto& targetFunc = m_functionRetriever(functionIndex);
-
-		const auto& funcCall = m_currentFunc->funcCalls[m_funcCallIndex++];
-
+		// Beware: order is important (evaluate parameters first then store parameters) because of function call index (parameter may contain a function call)
 		Nz::StackArray<std::uint32_t> parameterIds = NazaraStackArrayNoInit(std::uint32_t, node.parameters.size());
 		for (std::size_t i = 0; i < node.parameters.size(); ++i)
 		{
-			auto& var = m_currentFunc->variables[funcCall.firstVarIndex + i];
-			std::uint32_t varId = var.varId;
-			parameterIds[i] = varId;
-
-			// Don't generate OpStore for out arguments (their value is not copied to the function)
+			// Don't generate evaluate out arguments
 			if (node.parameters[i].semantic == Ast::FunctionParameterSemantic::Out)
 				continue;
 
 			const auto& varType = *GetExpressionType(*node.parameters[i].expr);
 			// UniformConstant types are already pointers and shouldn't be stored
 			if (Ast::IsExternalPointerType(varType))
-			{
 				parameterIds[i] = EvaluatePointer(*node.parameters[i].expr);
-			}
 			else
+				parameterIds[i] = EvaluateExpression(*node.parameters[i].expr);
+		}
+
+		std::size_t functionIndex = std::get<Ast::FunctionType>(*GetExpressionType(*node.targetFunction)).funcIndex;
+
+		const auto& targetFunc = m_functionRetriever(functionIndex);
+
+		const auto& funcCall = m_currentFunc->funcCalls[m_funcCallIndex++];
+		for (std::size_t i = 0; i < node.parameters.size(); ++i)
+		{
+			auto& var = m_currentFunc->variables[funcCall.firstVarIndex + i];
+
+			if (node.parameters[i].semantic == Ast::FunctionParameterSemantic::Out)
 			{
-				std::uint32_t resultId = EvaluateExpression(*node.parameters[i].expr);
-				m_currentBlock->Append(SpirvOp::OpStore, varId, resultId);
+				parameterIds[i] = var.varId;
+				// Don't generate OpStore for out arguments (their value is not copied to the function)
+				continue;
+			}
+
+			const auto& varType = *GetExpressionType(*node.parameters[i].expr);
+
+			// samplers/textures types are already pointers and shouldn't be stored
+			if (!Ast::IsExternalPointerType(varType))
+			{
+				m_currentBlock->Append(SpirvOp::OpStore, var.varId, parameterIds[i]);
+				parameterIds[i] = var.varId;
 			}
 		}
 

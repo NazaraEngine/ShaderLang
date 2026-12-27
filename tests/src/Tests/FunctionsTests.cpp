@@ -340,10 +340,10 @@ fn main() -> FragOut
       OpStore %31 %7
       OpStore %32 %15
 %38 = OpLoad %3 %30
-      OpStore %33 %38
 %39 = OpLoad %2 %31
-      OpStore %35 %39
 %40 = OpLoad %2 %32
+      OpStore %33 %38
+      OpStore %35 %39
       OpStore %36 %40
 %41 = OpFunctionCall %1 %19 %33 %34 %35 %36
 %42 = OpLoad %3 %33

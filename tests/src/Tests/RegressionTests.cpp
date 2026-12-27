@@ -389,16 +389,16 @@ fn main()
 %16 = OpFunction %9 FunctionControl(0) %10
 %25 = OpLabel
 %26 = OpVariable %6 StorageClass(Function)
-%27 = OpVariable %3 StorageClass(Function)
-%28 = OpVariable %6 StorageClass(Function)
+%27 = OpVariable %6 StorageClass(Function)
+%28 = OpVariable %3 StorageClass(Function)
 %29 = OpVariable %13 StorageClass(Function)
 %30 = OpCompositeConstruct %5 %11 %12
       OpStore %26 %30
 %31 = OpLoad %5 %26
-      OpStore %28 %31
-%32 = OpFunctionCall %2 %15 %28
-      OpStore %27 %32
-%33 = OpFunctionCall %1 %14 %27
+      OpStore %27 %31
+%32 = OpFunctionCall %2 %15 %27
+      OpStore %28 %32
+%33 = OpFunctionCall %1 %14 %28
       OpStore %29 %33
       OpReturn
       OpFunctionEnd)", {}, {}, true);
@@ -700,7 +700,6 @@ void main()
       OpReturn
       OpFunctionEnd)", {}, {}, true);
 	}
-	
 
 	SECTION("Remapping indices bug")
 	{
@@ -770,4 +769,167 @@ fn baz() -> vec3[f32]
 
 		ResolveModule(*nzslModule, resolveOptions);
 	}
+
+	SECTION("Wrong SPIR-V generation")
+	{
+		// Continuation of "Calling a function as a function parameter" in some other cases
+		std::string_view nzslSource = R"(
+[nzsl_version("1.1")]
+module;
+
+[tag("Material")]
+[set(2), auto_binding]
+external Material
+{
+	[tag("BlockTexture1")] texture1: sampler2D_array[f32],
+}
+
+fn SampleBlockGrad(uv: vec2[f32], texIndices: vec2[i32], dx: vec2[f32], dy: vec2[f32]) -> vec4[f32]
+{
+	/* abreged */
+	return Material.texture1.SampleGrad(vec3[f32](uv, f32(texIndices.y)), dx, dy);
+}
+
+fn bar( p: vec2[f32] ) -> vec2[f32]
+{
+	return fract( sin( mat2( vec2( 127.1, 311.7 ), vec2( 269.5, 183.3 ) ) * p ) * 43758.5453 );
+}
+
+fn foo(uv: vec2[f32], texIndices: vec2[i32]) -> vec4[f32]
+{
+	let skewV = uv; /* abreged */
+	let bwVx: mat4[f32]; /* abreged */
+
+	let ddxUV = ddx(uv);
+	let ddyUV = ddy(uv);
+
+	return SampleBlockGrad(uv + bar(bwVx[0].xy), texIndices, ddxUV, ddyUV) * bwVx[3].x;
+}
+
+[entry(frag)]
+fn main()
+{
+}
+)";
+
+		nzsl::Ast::ModulePtr shaderModule = nzsl::Parse(nzslSource);
+		ResolveModule(*shaderModule);
+
+		ExpectSPIRV(*shaderModule, R"(
+ %1 = OpTypeFloat 32
+ %2 = OpTypeImage %1 Dim(Dim2D) 0 1 0 1 ImageFormat(Unknown)
+ %3 = OpTypeSampledImage %2
+ %4 = OpTypePointer StorageClass(UniformConstant) %3
+ %6 = OpTypeVector %1 4
+ %7 = OpTypeVector %1 2
+ %8 = OpTypePointer StorageClass(Function) %7
+ %9 = OpTypeInt 32 1
+%10 = OpTypeVector %9 2
+%11 = OpTypePointer StorageClass(Function) %10
+%12 = OpTypeFunction %6 %8 %11 %8 %8
+%13 = OpConstant %9 i32(1)
+%14 = OpTypeVector %1 3
+%15 = OpTypeFunction %7 %8
+%16 = OpTypeMatrix %7 2
+%17 = OpTypePointer StorageClass(Function) %16
+%18 = OpTypeInt 32 0
+%19 = OpConstant %18 u32(0)
+%20 = OpConstant %1 f32(127.1)
+%21 = OpConstant %1 f32(311.7)
+%22 = OpConstantComposite %7 %20 %21
+%23 = OpConstant %18 u32(1)
+%24 = OpConstant %1 f32(269.5)
+%25 = OpConstant %1 f32(183.3)
+%26 = OpConstantComposite %7 %24 %25
+%27 = OpConstant %1 f32(43758.5)
+%28 = OpTypeFunction %6 %8 %11
+%29 = OpTypeMatrix %6 4
+%30 = OpTypePointer StorageClass(Function) %29
+%31 = OpConstant %9 i32(0)
+%32 = OpConstant %9 i32(3)
+%33 = OpTypeVoid
+%34 = OpTypeFunction %33
+%83 = OpTypePointer StorageClass(Function) %6
+ %5 = OpVariable %4 StorageClass(UniformConstant)
+%36 = OpFunction %6 FunctionControl(0) %12
+%40 = OpFunctionParameter %8
+%41 = OpFunctionParameter %11
+%42 = OpFunctionParameter %8
+%43 = OpFunctionParameter %8
+%44 = OpLabel
+%45 = OpLoad %3 %5
+%46 = OpLoad %7 %40
+%47 = OpLoad %10 %41
+%48 = OpCompositeExtract %9 %47 1
+%49 = OpConvertSToF %1 %48
+%50 = OpCompositeConstruct %14 %46 %49
+%51 = OpLoad %7 %42
+%52 = OpLoad %7 %43
+%53 = OpImageSampleExplicitLod %6 %45 %50 ImageOperands(4) ImageOperands(51) ImageOperands(52)
+      OpReturnValue %53
+      OpFunctionEnd
+%37 = OpFunction %7 FunctionControl(0) %15
+%54 = OpFunctionParameter %8
+%55 = OpLabel
+%56 = OpVariable %17 StorageClass(Function)
+%57 = OpAccessChain %8 %56 %19
+      OpStore %57 %22
+%58 = OpAccessChain %8 %56 %23
+      OpStore %58 %26
+%59 = OpLoad %16 %56
+%60 = OpLoad %7 %54
+%61 = OpMatrixTimesVector %7 %59 %60
+%62 = OpExtInst %7 GLSLstd450 Sin %61
+%63 = OpVectorTimesScalar %7 %62 %27
+%64 = OpExtInst %7 GLSLstd450 Fract %63
+      OpReturnValue %64
+      OpFunctionEnd
+%38 = OpFunction %6 FunctionControl(0) %28
+%65 = OpFunctionParameter %8
+%66 = OpFunctionParameter %11
+%67 = OpLabel
+%68 = OpVariable %8 StorageClass(Function)
+%69 = OpVariable %30 StorageClass(Function)
+%70 = OpVariable %8 StorageClass(Function)
+%71 = OpVariable %8 StorageClass(Function)
+%72 = OpVariable %8 StorageClass(Function)
+%73 = OpVariable %8 StorageClass(Function)
+%74 = OpVariable %11 StorageClass(Function)
+%75 = OpVariable %8 StorageClass(Function)
+%76 = OpVariable %8 StorageClass(Function)
+%77 = OpLoad %7 %65
+      OpStore %68 %77
+%78 = OpLoad %7 %65
+%79 = OpDPdx %7 %78
+      OpStore %70 %79
+%80 = OpLoad %7 %65
+%81 = OpDPdy %7 %80
+      OpStore %71 %81
+%82 = OpLoad %7 %65
+%84 = OpAccessChain %83 %69 %31
+%85 = OpLoad %6 %84
+%86 = OpVectorShuffle %7 %85 %85 0 1
+      OpStore %72 %86
+%87 = OpFunctionCall %7 %37 %72
+%88 = OpFAdd %7 %82 %87
+%89 = OpLoad %10 %66
+%90 = OpLoad %7 %70
+%91 = OpLoad %7 %71
+      OpStore %73 %88
+      OpStore %74 %89
+      OpStore %75 %90
+      OpStore %76 %91
+%92 = OpFunctionCall %6 %36 %73 %74 %75 %76
+%93 = OpAccessChain %83 %69 %32
+%94 = OpLoad %6 %93
+%95 = OpCompositeExtract %1 %94 0
+%96 = OpVectorTimesScalar %6 %92 %95
+      OpReturnValue %96
+      OpFunctionEnd
+%39 = OpFunction %33 FunctionControl(0) %34
+%97 = OpLabel
+      OpReturn
+      OpFunctionEnd)", {}, {}, true);
+	}
+
 }
