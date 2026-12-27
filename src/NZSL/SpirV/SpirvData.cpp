@@ -11,7 +11,7 @@
 
 namespace nzsl
 {
-	static constexpr std::array<SpirvOperand, 1697> s_operands = {
+	static constexpr std::array<SpirvOperand, 1764> s_operands = {
 		{
 			{
 				SpirvOperandKind::IdResultType,
@@ -2775,6 +2775,54 @@ namespace nzsl
 			},
 			{
 				SpirvOperandKind::IdRef,
+				R"(Texture Sampled Image)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Coordinate)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Component Id)"
+			},
+			{
+				SpirvOperandKind::AccessShape,
+				R"(Shape)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Image)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Coordinate)"
+			},
+			{
+				SpirvOperandKind::AccessShape,
+				R"(Shape)"
+			},
+			{
+				SpirvOperandKind::ImageFormat,
+				R"(Format)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Value 0)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Value 1)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
 				R"(Source Cooperative Matrix)"
 			},
 			{
@@ -2792,6 +2840,34 @@ namespace nzsl
 			{
 				SpirvOperandKind::IdRef,
 				R"(index)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Sampled Image)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Coordinate)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Component)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Mode)"
+			},
+			{
+				SpirvOperandKind::ImageOperands,
+				R"(ImageOperands)"
 			},
 			{
 				SpirvOperandKind::IdResultType,
@@ -2960,6 +3036,54 @@ namespace nzsl
 			{
 				SpirvOperandKind::LiteralInteger,
 				R"(Data)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Level)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Ray Query)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Intersection)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Ray Query)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Intersection)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Level)"
 			},
 			{
 				SpirvOperandKind::IdRef,
@@ -4090,6 +4214,22 @@ namespace nzsl
 				R"(Matrix)"
 			},
 			{
+				SpirvOperandKind::IdRef,
+				R"(Index)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Matrix)"
+			},
+			{
 				SpirvOperandKind::CooperativeMatrixReduce,
 				R"(Reduce)"
 			},
@@ -4314,6 +4454,26 @@ namespace nzsl
 				R"(BlockSize)"
 			},
 			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Component Type)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Rows)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Columns)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Use)"
+			},
+			{
 				SpirvOperandKind::LiteralInteger,
 				R"(Bit Width)"
 			},
@@ -4344,6 +4504,98 @@ namespace nzsl
 			{
 				SpirvOperandKind::RawAccessChainOperands,
 				R"(RawAccessChainOperands)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Pointer)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Memory Layout)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Transpose)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Matrix Stride)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Matrix)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Input)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Input Interpretation)"
+			},
+			{
+				SpirvOperandKind::CooperativeMatrixOperands,
+				R"(Cooperative Matrix Operands)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Matrix)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Input)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Input Interpretation)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Bias)"
+			},
+			{
+				SpirvOperandKind::CooperativeMatrixOperands,
+				R"(Cooperative Matrix Operands)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Pointer)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Accumulator)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Memory Layout)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Matrix Stride)"
 			},
 			{
 				SpirvOperandKind::IdResultType,
@@ -5695,19 +5947,7 @@ namespace nzsl
 			},
 			{
 				SpirvOperandKind::IdRef,
-				R"(Name)"
-			},
-			{
-				SpirvOperandKind::IdResult,
-				R"(IdResult)"
-			},
-			{
-				SpirvOperandKind::IdRef,
 				R"(Alias Domain)"
-			},
-			{
-				SpirvOperandKind::IdRef,
-				R"(Name)"
 			},
 			{
 				SpirvOperandKind::IdResult,
@@ -5816,6 +6056,26 @@ namespace nzsl
 			{
 				SpirvOperandKind::IdRef,
 				R"(Sequence)"
+			},
+			{
+				SpirvOperandKind::IdResultType,
+				R"(IdResultType)"
+			},
+			{
+				SpirvOperandKind::IdResult,
+				R"(IdResult)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Value)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Seed)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Next Seed)"
 			},
 			{
 				SpirvOperandKind::IdRef,
@@ -6118,6 +6378,10 @@ Condition 1, Operand 1, +
 			{
 				SpirvOperandKind::MemoryAccess,
 				R"(MemoryAccess)"
+			},
+			{
+				SpirvOperandKind::IdRef,
+				R"(Clocks)"
 			},
 			{
 				SpirvOperandKind::IdResultType,
@@ -6803,10 +7067,14 @@ Condition 1, Operand 1, +
 				SpirvOperandKind::StoreCacheControl,
 				R"(Cache Control)"
 			},
+			{
+				SpirvOperandKind::LiteralInteger,
+				R"(Intrinsic ID)"
+			},
 		}
 	};
 
-	static std::array<SpirvInstruction, 873> s_instructions = {
+	static std::array<SpirvInstruction, 899> s_instructions = {
 		{
 			{
 				SpirvOp::OpNop,
@@ -9315,6 +9583,13 @@ Condition 1, Operand 1, +
 				3,
 			},
 			{
+				SpirvOp::OpBitcastExtractEXT,
+				R"(OpBitcastExtractEXT)",
+				&s_operands[271],
+				&s_operands[272],
+				4,
+			},
+			{
 				SpirvOp::OpTerminateInvocation,
 				R"(OpTerminateInvocation)",
 				nullptr,
@@ -9693,6 +9968,27 @@ Condition 1, Operand 1, +
 				7,
 			},
 			{
+				SpirvOp::OpBFloat16MulAddQCOM,
+				R"(OpBFloat16MulAddQCOM)",
+				&s_operands[565],
+				&s_operands[566],
+				5,
+			},
+			{
+				SpirvOp::OpImageVectorReadQCOM,
+				R"(OpImageVectorReadQCOM)",
+				&s_operands[688],
+				&s_operands[689],
+				6,
+			},
+			{
+				SpirvOp::OpImageVectorWriteQCOM,
+				R"(OpImageVectorWriteQCOM)",
+				&s_operands[694],
+				nullptr,
+				6,
+			},
+			{
 				SpirvOp::OpCompositeConstructCoopMatQCOM,
 				R"(OpCompositeConstructCoopMatQCOM)",
 				&s_operands[678],
@@ -9702,16 +9998,23 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpCompositeExtractCoopMatQCOM,
 				R"(OpCompositeExtractCoopMatQCOM)",
-				&s_operands[688],
-				&s_operands[689],
+				&s_operands[700],
+				&s_operands[701],
 				3,
 			},
 			{
 				SpirvOp::OpExtractSubArrayQCOM,
 				R"(OpExtractSubArrayQCOM)",
-				&s_operands[691],
-				&s_operands[692],
+				&s_operands[703],
+				&s_operands[704],
 				4,
+			},
+			{
+				SpirvOp::OpImageGatherQCOM,
+				R"(OpImageGatherQCOM)",
+				&s_operands[707],
+				&s_operands[708],
+				7,
 			},
 			{
 				SpirvOp::OpGroupIAddNonUniformAMD,
@@ -9779,71 +10082,71 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpFragmentFetchAMD,
 				R"(OpFragmentFetchAMD)",
-				&s_operands[695],
-				&s_operands[696],
+				&s_operands[714],
+				&s_operands[715],
 				5,
 			},
 			{
 				SpirvOp::OpReadClockKHR,
 				R"(OpReadClockKHR)",
-				&s_operands[700],
-				&s_operands[701],
+				&s_operands[719],
+				&s_operands[720],
 				3,
 			},
 			{
 				SpirvOp::OpAllocateNodePayloadsAMDX,
 				R"(OpAllocateNodePayloadsAMDX)",
-				&s_operands[703],
-				&s_operands[704],
+				&s_operands[722],
+				&s_operands[723],
 				5,
 			},
 			{
 				SpirvOp::OpEnqueueNodePayloadsAMDX,
 				R"(OpEnqueueNodePayloadsAMDX)",
-				&s_operands[708],
+				&s_operands[727],
 				nullptr,
 				1,
 			},
 			{
 				SpirvOp::OpTypeNodePayloadArrayAMDX,
 				R"(OpTypeNodePayloadArrayAMDX)",
-				&s_operands[709],
-				&s_operands[709],
+				&s_operands[728],
+				&s_operands[728],
 				2,
 			},
 			{
 				SpirvOp::OpFinishWritingNodePayloadAMDX,
 				R"(OpFinishWritingNodePayloadAMDX)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpNodePayloadArrayLengthAMDX,
 				R"(OpNodePayloadArrayLengthAMDX)",
-				&s_operands[714],
-				&s_operands[715],
+				&s_operands[733],
+				&s_operands[734],
 				3,
 			},
 			{
 				SpirvOp::OpIsNodePayloadValidAMDX,
 				R"(OpIsNodePayloadValidAMDX)",
-				&s_operands[717],
-				&s_operands[718],
+				&s_operands[736],
+				&s_operands[737],
 				4,
 			},
 			{
 				SpirvOp::OpConstantStringAMDX,
 				R"(OpConstantStringAMDX)",
-				&s_operands[721],
-				&s_operands[721],
+				&s_operands[740],
+				&s_operands[740],
 				2,
 			},
 			{
 				SpirvOp::OpSpecConstantStringAMDX,
 				R"(OpSpecConstantStringAMDX)",
-				&s_operands[721],
-				&s_operands[721],
+				&s_operands[740],
+				&s_operands[740],
 				2,
 			},
 			{
@@ -9870,22 +10173,22 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpBufferPointerEXT,
 				R"(OpBufferPointerEXT)",
-				&s_operands[723],
-				&s_operands[724],
+				&s_operands[742],
+				&s_operands[743],
 				3,
 			},
 			{
 				SpirvOp::OpAbortKHR,
 				R"(OpAbortKHR)",
-				&s_operands[726],
+				&s_operands[745],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpUntypedImageTexelPointerEXT,
 				R"(OpUntypedImageTexelPointerEXT)",
-				&s_operands[728],
-				&s_operands[729],
+				&s_operands[747],
+				&s_operands[748],
 				6,
 			},
 			{
@@ -9905,15 +10208,15 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpConstantDataKHR,
 				R"(OpConstantDataKHR)",
-				&s_operands[734],
-				&s_operands[735],
+				&s_operands[753],
+				&s_operands[754],
 				3,
 			},
 			{
 				SpirvOp::OpSpecConstantDataKHR,
 				R"(OpSpecConstantDataKHR)",
-				&s_operands[734],
-				&s_operands[735],
+				&s_operands[753],
+				&s_operands[754],
 				3,
 			},
 			{
@@ -9931,226 +10234,289 @@ Condition 1, Operand 1, +
 				3,
 			},
 			{
+				SpirvOp::OpGetInstanceCustomIndexAtLevelAMDX,
+				R"(OpGetInstanceCustomIndexAtLevelAMDX)",
+				&s_operands[756],
+				&s_operands[757],
+				3,
+			},
+			{
+				SpirvOp::OpGetInstanceIdAtLevelAMDX,
+				R"(OpGetInstanceIdAtLevelAMDX)",
+				&s_operands[756],
+				&s_operands[757],
+				3,
+			},
+			{
+				SpirvOp::OpGetObjectToWorldAtLevelAMDX,
+				R"(OpGetObjectToWorldAtLevelAMDX)",
+				&s_operands[756],
+				&s_operands[757],
+				3,
+			},
+			{
+				SpirvOp::OpGetWorldToObjectAtLevelAMDX,
+				R"(OpGetWorldToObjectAtLevelAMDX)",
+				&s_operands[756],
+				&s_operands[757],
+				3,
+			},
+			{
+				SpirvOp::OpRayQueryGetIntersectionInstanceLevelAMDX,
+				R"(OpRayQueryGetIntersectionInstanceLevelAMDX)",
+				&s_operands[759],
+				&s_operands[760],
+				4,
+			},
+			{
+				SpirvOp::OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX,
+				R"(OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX)",
+				&s_operands[763],
+				&s_operands[764],
+				5,
+			},
+			{
+				SpirvOp::OpRayQueryGetIntersectionInstanceIdAtLevelAMDX,
+				R"(OpRayQueryGetIntersectionInstanceIdAtLevelAMDX)",
+				&s_operands[763],
+				&s_operands[764],
+				5,
+			},
+			{
+				SpirvOp::OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX,
+				R"(OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX)",
+				&s_operands[763],
+				&s_operands[764],
+				5,
+			},
+			{
+				SpirvOp::OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX,
+				R"(OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX)",
+				&s_operands[763],
+				&s_operands[764],
+				5,
+			},
+			{
 				SpirvOp::OpHitObjectRecordHitMotionNV,
 				R"(OpHitObjectRecordHitMotionNV)",
-				&s_operands[737],
+				&s_operands[768],
 				nullptr,
 				14,
 			},
 			{
 				SpirvOp::OpHitObjectRecordHitWithIndexMotionNV,
 				R"(OpHitObjectRecordHitWithIndexMotionNV)",
-				&s_operands[751],
+				&s_operands[782],
 				nullptr,
 				13,
 			},
 			{
 				SpirvOp::OpHitObjectRecordMissMotionNV,
 				R"(OpHitObjectRecordMissMotionNV)",
-				&s_operands[764],
+				&s_operands[795],
 				nullptr,
 				7,
 			},
 			{
 				SpirvOp::OpHitObjectGetWorldToObjectNV,
 				R"(OpHitObjectGetWorldToObjectNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetObjectToWorldNV,
 				R"(OpHitObjectGetObjectToWorldNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetObjectRayDirectionNV,
 				R"(OpHitObjectGetObjectRayDirectionNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetObjectRayOriginNV,
 				R"(OpHitObjectGetObjectRayOriginNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectTraceRayMotionNV,
 				R"(OpHitObjectTraceRayMotionNV)",
-				&s_operands[774],
+				&s_operands[805],
 				nullptr,
 				13,
 			},
 			{
 				SpirvOp::OpHitObjectGetShaderRecordBufferHandleNV,
 				R"(OpHitObjectGetShaderRecordBufferHandleNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetShaderBindingTableRecordIndexNV,
 				R"(OpHitObjectGetShaderBindingTableRecordIndexNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectRecordEmptyNV,
 				R"(OpHitObjectRecordEmptyNV)",
-				&s_operands[737],
+				&s_operands[768],
 				nullptr,
 				1,
 			},
 			{
 				SpirvOp::OpHitObjectTraceRayNV,
 				R"(OpHitObjectTraceRayNV)",
-				&s_operands[787],
+				&s_operands[818],
 				nullptr,
 				12,
 			},
 			{
 				SpirvOp::OpHitObjectRecordHitNV,
 				R"(OpHitObjectRecordHitNV)",
-				&s_operands[799],
+				&s_operands[830],
 				nullptr,
 				13,
 			},
 			{
 				SpirvOp::OpHitObjectRecordHitWithIndexNV,
 				R"(OpHitObjectRecordHitWithIndexNV)",
-				&s_operands[812],
+				&s_operands[843],
 				nullptr,
 				12,
 			},
 			{
 				SpirvOp::OpHitObjectRecordMissNV,
 				R"(OpHitObjectRecordMissNV)",
-				&s_operands[764],
+				&s_operands[795],
 				nullptr,
 				6,
 			},
 			{
 				SpirvOp::OpHitObjectExecuteShaderNV,
 				R"(OpHitObjectExecuteShaderNV)",
-				&s_operands[824],
+				&s_operands[855],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpHitObjectGetCurrentTimeNV,
 				R"(OpHitObjectGetCurrentTimeNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetAttributesNV,
 				R"(OpHitObjectGetAttributesNV)",
-				&s_operands[826],
+				&s_operands[857],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpHitObjectGetHitKindNV,
 				R"(OpHitObjectGetHitKindNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetPrimitiveIndexNV,
 				R"(OpHitObjectGetPrimitiveIndexNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetGeometryIndexNV,
 				R"(OpHitObjectGetGeometryIndexNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetInstanceIdNV,
 				R"(OpHitObjectGetInstanceIdNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetInstanceCustomIndexNV,
 				R"(OpHitObjectGetInstanceCustomIndexNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetWorldRayDirectionNV,
 				R"(OpHitObjectGetWorldRayDirectionNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetWorldRayOriginNV,
 				R"(OpHitObjectGetWorldRayOriginNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetRayTMaxNV,
 				R"(OpHitObjectGetRayTMaxNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetRayTMinNV,
 				R"(OpHitObjectGetRayTMinNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsEmptyNV,
 				R"(OpHitObjectIsEmptyNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsHitNV,
 				R"(OpHitObjectIsHitNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsMissNV,
 				R"(OpHitObjectIsMissNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpReorderThreadWithHitObjectNV,
 				R"(OpReorderThreadWithHitObjectNV)",
-				&s_operands[828],
+				&s_operands[859],
 				nullptr,
 				3,
 			},
 			{
 				SpirvOp::OpReorderThreadWithHintNV,
 				R"(OpReorderThreadWithHintNV)",
-				&s_operands[829],
+				&s_operands[860],
 				nullptr,
 				2,
 			},
@@ -10164,48 +10530,48 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpImageSampleFootprintNV,
 				R"(OpImageSampleFootprintNV)",
-				&s_operands[831],
-				&s_operands[832],
+				&s_operands[862],
+				&s_operands[863],
 				7,
 			},
 			{
 				SpirvOp::OpTypeVectorIdEXT,
 				R"(OpTypeVectorIdEXT)",
-				&s_operands[838],
-				&s_operands[838],
+				&s_operands[869],
+				&s_operands[869],
 				3,
 			},
 			{
 				SpirvOp::OpCooperativeVectorMatrixMulNV,
 				R"(OpCooperativeVectorMatrixMulNV)",
-				&s_operands[841],
-				&s_operands[842],
+				&s_operands[872],
+				&s_operands[873],
 				13,
 			},
 			{
 				SpirvOp::OpCooperativeVectorOuterProductAccumulateNV,
 				R"(OpCooperativeVectorOuterProductAccumulateNV)",
-				&s_operands[854],
+				&s_operands[885],
 				nullptr,
 				7,
 			},
 			{
 				SpirvOp::OpCooperativeVectorReduceSumAccumulateNV,
 				R"(OpCooperativeVectorReduceSumAccumulateNV)",
-				&s_operands[861],
+				&s_operands[892],
 				nullptr,
 				3,
 			},
 			{
 				SpirvOp::OpCooperativeVectorMatrixMulAddNV,
 				R"(OpCooperativeVectorMatrixMulAddNV)",
-				&s_operands[864],
-				&s_operands[865],
+				&s_operands[895],
+				&s_operands[896],
 				16,
 			},
 			{
-				SpirvOp::OpCooperativeMatrixConvertNV,
-				R"(OpCooperativeMatrixConvertNV)",
+				SpirvOp::OpCooperativeMatrixConvertUseEXT,
+				R"(OpCooperativeMatrixConvertUseEXT)",
 				&s_operands[169],
 				&s_operands[170],
 				3,
@@ -10213,14 +10579,14 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpEmitMeshTasksEXT,
 				R"(OpEmitMeshTasksEXT)",
-				&s_operands[880],
+				&s_operands[911],
 				nullptr,
 				4,
 			},
 			{
 				SpirvOp::OpSetMeshOutputsEXT,
 				R"(OpSetMeshOutputsEXT)",
-				&s_operands[884],
+				&s_operands[915],
 				nullptr,
 				2,
 			},
@@ -10234,98 +10600,98 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpWritePackedPrimitiveIndices4x8NV,
 				R"(OpWritePackedPrimitiveIndices4x8NV)",
-				&s_operands[886],
+				&s_operands[917],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpFetchMicroTriangleVertexPositionNV,
 				R"(OpFetchMicroTriangleVertexPositionNV)",
-				&s_operands[888],
-				&s_operands[889],
+				&s_operands[919],
+				&s_operands[920],
 				7,
 			},
 			{
 				SpirvOp::OpFetchMicroTriangleVertexBarycentricNV,
 				R"(OpFetchMicroTriangleVertexBarycentricNV)",
-				&s_operands[888],
-				&s_operands[889],
+				&s_operands[919],
+				&s_operands[920],
 				7,
 			},
 			{
 				SpirvOp::OpCooperativeVectorLoadNV,
 				R"(OpCooperativeVectorLoadNV)",
-				&s_operands[895],
-				&s_operands[896],
+				&s_operands[926],
+				&s_operands[927],
 				5,
 			},
 			{
 				SpirvOp::OpCooperativeVectorStoreNV,
 				R"(OpCooperativeVectorStoreNV)",
-				&s_operands[900],
+				&s_operands[931],
 				nullptr,
 				4,
 			},
 			{
 				SpirvOp::OpHitObjectRecordFromQueryEXT,
 				R"(OpHitObjectRecordFromQueryEXT)",
-				&s_operands[904],
+				&s_operands[935],
 				nullptr,
 				5,
 			},
 			{
 				SpirvOp::OpHitObjectRecordMissEXT,
 				R"(OpHitObjectRecordMissEXT)",
-				&s_operands[909],
+				&s_operands[940],
 				nullptr,
 				7,
 			},
 			{
 				SpirvOp::OpHitObjectRecordMissMotionEXT,
 				R"(OpHitObjectRecordMissMotionEXT)",
-				&s_operands[916],
+				&s_operands[947],
 				nullptr,
 				8,
 			},
 			{
 				SpirvOp::OpHitObjectGetIntersectionTriangleVertexPositionsEXT,
 				R"(OpHitObjectGetIntersectionTriangleVertexPositionsEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetRayFlagsEXT,
 				R"(OpHitObjectGetRayFlagsEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectSetShaderBindingTableRecordIndexEXT,
 				R"(OpHitObjectSetShaderBindingTableRecordIndexEXT)",
-				&s_operands[924],
+				&s_operands[955],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpHitObjectReorderExecuteShaderEXT,
 				R"(OpHitObjectReorderExecuteShaderEXT)",
-				&s_operands[926],
+				&s_operands[957],
 				nullptr,
 				4,
 			},
 			{
 				SpirvOp::OpHitObjectTraceReorderExecuteEXT,
 				R"(OpHitObjectTraceReorderExecuteEXT)",
-				&s_operands[930],
+				&s_operands[961],
 				nullptr,
 				14,
 			},
 			{
 				SpirvOp::OpHitObjectTraceMotionReorderExecuteEXT,
 				R"(OpHitObjectTraceMotionReorderExecuteEXT)",
-				&s_operands[944],
+				&s_operands[975],
 				nullptr,
 				15,
 			},
@@ -10339,148 +10705,148 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpReorderThreadWithHintEXT,
 				R"(OpReorderThreadWithHintEXT)",
-				&s_operands[829],
+				&s_operands[860],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpReorderThreadWithHitObjectEXT,
 				R"(OpReorderThreadWithHitObjectEXT)",
-				&s_operands[828],
+				&s_operands[859],
 				nullptr,
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectTraceRayEXT,
 				R"(OpHitObjectTraceRayEXT)",
-				&s_operands[930],
+				&s_operands[961],
 				nullptr,
 				12,
 			},
 			{
 				SpirvOp::OpHitObjectTraceRayMotionEXT,
 				R"(OpHitObjectTraceRayMotionEXT)",
-				&s_operands[944],
+				&s_operands[975],
 				nullptr,
 				13,
 			},
 			{
 				SpirvOp::OpHitObjectRecordEmptyEXT,
 				R"(OpHitObjectRecordEmptyEXT)",
-				&s_operands[737],
+				&s_operands[768],
 				nullptr,
 				1,
 			},
 			{
 				SpirvOp::OpHitObjectExecuteShaderEXT,
 				R"(OpHitObjectExecuteShaderEXT)",
-				&s_operands[824],
+				&s_operands[855],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpHitObjectGetCurrentTimeEXT,
 				R"(OpHitObjectGetCurrentTimeEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetAttributesEXT,
 				R"(OpHitObjectGetAttributesEXT)",
-				&s_operands[826],
+				&s_operands[857],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpHitObjectGetHitKindEXT,
 				R"(OpHitObjectGetHitKindEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetPrimitiveIndexEXT,
 				R"(OpHitObjectGetPrimitiveIndexEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetGeometryIndexEXT,
 				R"(OpHitObjectGetGeometryIndexEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetInstanceIdEXT,
 				R"(OpHitObjectGetInstanceIdEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetInstanceCustomIndexEXT,
 				R"(OpHitObjectGetInstanceCustomIndexEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetObjectRayOriginEXT,
 				R"(OpHitObjectGetObjectRayOriginEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetObjectRayDirectionEXT,
 				R"(OpHitObjectGetObjectRayDirectionEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetWorldRayDirectionEXT,
 				R"(OpHitObjectGetWorldRayDirectionEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetWorldRayOriginEXT,
 				R"(OpHitObjectGetWorldRayOriginEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetObjectToWorldEXT,
 				R"(OpHitObjectGetObjectToWorldEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetWorldToObjectEXT,
 				R"(OpHitObjectGetWorldToObjectEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetRayTMaxEXT,
 				R"(OpHitObjectGetRayTMaxEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpReportIntersectionKHR,
 				R"(OpReportIntersectionKHR)",
-				&s_operands[959],
-				&s_operands[960],
+				&s_operands[990],
+				&s_operands[991],
 				4,
 			},
 			{
@@ -10500,21 +10866,21 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpTraceNV,
 				R"(OpTraceNV)",
-				&s_operands[963],
+				&s_operands[994],
 				nullptr,
 				11,
 			},
 			{
 				SpirvOp::OpTraceMotionNV,
 				R"(OpTraceMotionNV)",
-				&s_operands[974],
+				&s_operands[1005],
 				nullptr,
 				12,
 			},
 			{
 				SpirvOp::OpTraceRayMotionNV,
 				R"(OpTraceRayMotionNV)",
-				&s_operands[986],
+				&s_operands[1017],
 				nullptr,
 				12,
 			},
@@ -10535,7 +10901,7 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpExecuteCallableNV,
 				R"(OpExecuteCallableNV)",
-				&s_operands[998],
+				&s_operands[1029],
 				nullptr,
 				2,
 			},
@@ -10549,70 +10915,70 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpHitObjectGetClusterIdNV,
 				R"(OpHitObjectGetClusterIdNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetRayTMinEXT,
 				R"(OpHitObjectGetRayTMinEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetShaderBindingTableRecordIndexEXT,
 				R"(OpHitObjectGetShaderBindingTableRecordIndexEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetShaderRecordBufferHandleEXT,
 				R"(OpHitObjectGetShaderRecordBufferHandleEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsEmptyEXT,
 				R"(OpHitObjectIsEmptyEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsHitEXT,
 				R"(OpHitObjectIsHitEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsMissEXT,
 				R"(OpHitObjectIsMissEXT)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpTypeCooperativeMatrixNV,
 				R"(OpTypeCooperativeMatrixNV)",
-				&s_operands[1000],
-				&s_operands[1000],
+				&s_operands[1031],
+				&s_operands[1031],
 				5,
 			},
 			{
 				SpirvOp::OpCooperativeMatrixLoadNV,
 				R"(OpCooperativeMatrixLoadNV)",
-				&s_operands[1005],
-				&s_operands[1006],
+				&s_operands[1036],
+				&s_operands[1037],
 				6,
 			},
 			{
 				SpirvOp::OpCooperativeMatrixStoreNV,
 				R"(OpCooperativeMatrixStoreNV)",
-				&s_operands[1011],
+				&s_operands[1042],
 				nullptr,
 				5,
 			},
@@ -10631,6 +10997,13 @@ Condition 1, Operand 1, +
 				3,
 			},
 			{
+				SpirvOp::OpCooperativeMatrixGetCoordinateEXT,
+				R"(OpCooperativeMatrixGetCoordinateEXT)",
+				&s_operands[1047],
+				&s_operands[1048],
+				4,
+			},
+			{
 				SpirvOp::OpBeginInvocationInterlockEXT,
 				R"(OpBeginInvocationInterlockEXT)",
 				nullptr,
@@ -10645,45 +11018,45 @@ Condition 1, Operand 1, +
 				0,
 			},
 			{
-				SpirvOp::OpCooperativeMatrixReduceNV,
-				R"(OpCooperativeMatrixReduceNV)",
-				&s_operands[1016],
-				&s_operands[1017],
+				SpirvOp::OpCooperativeMatrixReduceEXT,
+				R"(OpCooperativeMatrixReduceEXT)",
+				&s_operands[1051],
+				&s_operands[1052],
 				5,
 			},
 			{
 				SpirvOp::OpCooperativeMatrixLoadTensorNV,
 				R"(OpCooperativeMatrixLoadTensorNV)",
-				&s_operands[1021],
-				&s_operands[1022],
+				&s_operands[1056],
+				&s_operands[1057],
 				7,
 			},
 			{
 				SpirvOp::OpCooperativeMatrixStoreTensorNV,
 				R"(OpCooperativeMatrixStoreTensorNV)",
-				&s_operands[1023],
+				&s_operands[1058],
 				nullptr,
 				5,
 			},
 			{
-				SpirvOp::OpCooperativeMatrixPerElementOpNV,
-				R"(OpCooperativeMatrixPerElementOpNV)",
-				&s_operands[1028],
-				&s_operands[1029],
+				SpirvOp::OpCooperativeMatrixPerElementOpEXT,
+				R"(OpCooperativeMatrixPerElementOpEXT)",
+				&s_operands[1063],
+				&s_operands[1064],
 				5,
 			},
 			{
 				SpirvOp::OpTypeTensorLayoutNV,
 				R"(OpTypeTensorLayoutNV)",
-				&s_operands[1033],
-				&s_operands[1033],
+				&s_operands[1068],
+				&s_operands[1068],
 				3,
 			},
 			{
 				SpirvOp::OpTypeTensorViewNV,
 				R"(OpTypeTensorViewNV)",
-				&s_operands[1036],
-				&s_operands[1036],
+				&s_operands[1071],
+				&s_operands[1071],
 				4,
 			},
 			{
@@ -10696,29 +11069,29 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpTensorLayoutSetDimensionNV,
 				R"(OpTensorLayoutSetDimensionNV)",
-				&s_operands[1040],
-				&s_operands[1041],
+				&s_operands[1075],
+				&s_operands[1076],
 				4,
 			},
 			{
 				SpirvOp::OpTensorLayoutSetStrideNV,
 				R"(OpTensorLayoutSetStrideNV)",
-				&s_operands[1044],
-				&s_operands[1045],
+				&s_operands[1079],
+				&s_operands[1080],
 				4,
 			},
 			{
 				SpirvOp::OpTensorLayoutSliceNV,
 				R"(OpTensorLayoutSliceNV)",
-				&s_operands[1048],
-				&s_operands[1049],
+				&s_operands[1083],
+				&s_operands[1084],
 				4,
 			},
 			{
 				SpirvOp::OpTensorLayoutSetClampValueNV,
 				R"(OpTensorLayoutSetClampValueNV)",
-				&s_operands[1052],
-				&s_operands[1053],
+				&s_operands[1087],
+				&s_operands[1088],
 				4,
 			},
 			{
@@ -10731,15 +11104,15 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpTensorViewSetDimensionNV,
 				R"(OpTensorViewSetDimensionNV)",
-				&s_operands[1056],
-				&s_operands[1057],
+				&s_operands[1091],
+				&s_operands[1092],
 				4,
 			},
 			{
 				SpirvOp::OpTensorViewSetStrideNV,
 				R"(OpTensorViewSetStrideNV)",
-				&s_operands[1060],
-				&s_operands[1061],
+				&s_operands[1095],
+				&s_operands[1096],
 				4,
 			},
 			{
@@ -10759,16 +11132,23 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpTensorViewSetClipNV,
 				R"(OpTensorViewSetClipNV)",
-				&s_operands[1064],
-				&s_operands[1065],
+				&s_operands[1099],
+				&s_operands[1100],
 				7,
 			},
 			{
 				SpirvOp::OpTensorLayoutSetBlockSizeNV,
 				R"(OpTensorLayoutSetBlockSizeNV)",
-				&s_operands[1071],
-				&s_operands[1072],
+				&s_operands[1106],
+				&s_operands[1107],
 				4,
+			},
+			{
+				SpirvOp::OpTypeCooperativeVectorMatrixEXT,
+				R"(OpTypeCooperativeVectorMatrixEXT)",
+				&s_operands[1110],
+				&s_operands[1110],
+				5,
 			},
 			{
 				SpirvOp::OpCooperativeMatrixTransposeNV,
@@ -10822,15 +11202,15 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpSamplerImageAddressingModeNV,
 				R"(OpSamplerImageAddressingModeNV)",
-				&s_operands[1075],
+				&s_operands[1115],
 				nullptr,
 				1,
 			},
 			{
 				SpirvOp::OpRawAccessChainNV,
 				R"(OpRawAccessChainNV)",
-				&s_operands[1076],
-				&s_operands[1077],
+				&s_operands[1116],
+				&s_operands[1117],
 				7,
 			},
 			{
@@ -10871,43 +11251,43 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpHitObjectGetSpherePositionNV,
 				R"(OpHitObjectGetSpherePositionNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetSphereRadiusNV,
 				R"(OpHitObjectGetSphereRadiusNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetLSSPositionsNV,
 				R"(OpHitObjectGetLSSPositionsNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectGetLSSRadiiNV,
 				R"(OpHitObjectGetLSSRadiiNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsSphereHitNV,
 				R"(OpHitObjectIsSphereHitNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
 				SpirvOp::OpHitObjectIsLSSHitNV,
 				R"(OpHitObjectIsLSSHitNV)",
-				&s_operands[771],
-				&s_operands[772],
+				&s_operands[802],
+				&s_operands[803],
 				3,
 			},
 			{
@@ -10925,44 +11305,79 @@ Condition 1, Operand 1, +
 				4,
 			},
 			{
+				SpirvOp::OpCooperativeVectorMatrixLoadEXT,
+				R"(OpCooperativeVectorMatrixLoadEXT)",
+				&s_operands[1123],
+				&s_operands[1124],
+				6,
+			},
+			{
+				SpirvOp::OpCooperativeVectorMatrixMulEXT,
+				R"(OpCooperativeVectorMatrixMulEXT)",
+				&s_operands[1129],
+				&s_operands[1130],
+				6,
+			},
+			{
+				SpirvOp::OpCooperativeVectorMatrixMulAddEXT,
+				R"(OpCooperativeVectorMatrixMulAddEXT)",
+				&s_operands[1135],
+				&s_operands[1136],
+				7,
+			},
+			{
+				SpirvOp::OpCooperativeVectorOuterProductEXT,
+				R"(OpCooperativeVectorOuterProductEXT)",
+				&s_operands[635],
+				&s_operands[636],
+				4,
+			},
+			{
+				SpirvOp::OpCooperativeVectorMatrixAccumulateEXT,
+				R"(OpCooperativeVectorMatrixAccumulateEXT)",
+				&s_operands[1142],
+				nullptr,
+				4,
+			},
+			{
 				SpirvOp::OpSubgroupShuffleINTEL,
 				R"(OpSubgroupShuffleINTEL)",
-				&s_operands[1083],
-				&s_operands[1084],
+				&s_operands[1146],
+				&s_operands[1147],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupShuffleDownINTEL,
 				R"(OpSubgroupShuffleDownINTEL)",
-				&s_operands[1087],
-				&s_operands[1088],
+				&s_operands[1150],
+				&s_operands[1151],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupShuffleUpINTEL,
 				R"(OpSubgroupShuffleUpINTEL)",
-				&s_operands[1092],
-				&s_operands[1093],
+				&s_operands[1155],
+				&s_operands[1156],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupShuffleXorINTEL,
 				R"(OpSubgroupShuffleXorINTEL)",
-				&s_operands[1097],
-				&s_operands[1098],
+				&s_operands[1160],
+				&s_operands[1161],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupBlockReadINTEL,
 				R"(OpSubgroupBlockReadINTEL)",
-				&s_operands[1101],
-				&s_operands[1102],
+				&s_operands[1164],
+				&s_operands[1165],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupBlockWriteINTEL,
 				R"(OpSubgroupBlockWriteINTEL)",
-				&s_operands[1104],
+				&s_operands[1167],
 				nullptr,
 				2,
 			},
@@ -10976,21 +11391,21 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpSubgroupImageBlockWriteINTEL,
 				R"(OpSubgroupImageBlockWriteINTEL)",
-				&s_operands[1106],
+				&s_operands[1169],
 				nullptr,
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupImageMediaBlockReadINTEL,
 				R"(OpSubgroupImageMediaBlockReadINTEL)",
-				&s_operands[1109],
-				&s_operands[1110],
+				&s_operands[1172],
+				&s_operands[1173],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupImageMediaBlockWriteINTEL,
 				R"(OpSubgroupImageMediaBlockWriteINTEL)",
-				&s_operands[1115],
+				&s_operands[1178],
 				nullptr,
 				5,
 			},
@@ -11109,22 +11524,22 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpAsmTargetINTEL,
 				R"(OpAsmTargetINTEL)",
-				&s_operands[1120],
-				&s_operands[1120],
+				&s_operands[1183],
+				&s_operands[1183],
 				2,
 			},
 			{
 				SpirvOp::OpAsmINTEL,
 				R"(OpAsmINTEL)",
-				&s_operands[1122],
-				&s_operands[1123],
+				&s_operands[1185],
+				&s_operands[1186],
 				6,
 			},
 			{
 				SpirvOp::OpAsmCallINTEL,
 				R"(OpAsmCallINTEL)",
-				&s_operands[1128],
-				&s_operands[1129],
+				&s_operands[1191],
+				&s_operands[1192],
 				4,
 			},
 			{
@@ -11151,8 +11566,8 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpExpectKHR,
 				R"(OpExpectKHR)",
-				&s_operands[1132],
-				&s_operands[1133],
+				&s_operands[1195],
+				&s_operands[1196],
 				4,
 			},
 			{
@@ -11165,15 +11580,15 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpMemberDecorateString,
 				R"(OpMemberDecorateString)",
-				&s_operands[1136],
+				&s_operands[1199],
 				nullptr,
 				3,
 			},
 			{
 				SpirvOp::OpVmeImageINTEL,
 				R"(OpVmeImageINTEL)",
-				&s_operands[1139],
-				&s_operands[1140],
+				&s_operands[1202],
+				&s_operands[1203],
 				4,
 			},
 			{
@@ -11270,57 +11685,57 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpSubgroupAvcMceGetDefaultInterBaseMultiReferencePenaltyINTEL,
 				R"(OpSubgroupAvcMceGetDefaultInterBaseMultiReferencePenaltyINTEL)",
-				&s_operands[1143],
-				&s_operands[1144],
+				&s_operands[1206],
+				&s_operands[1207],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceSetInterBaseMultiReferencePenaltyINTEL,
 				R"(OpSubgroupAvcMceSetInterBaseMultiReferencePenaltyINTEL)",
-				&s_operands[1147],
-				&s_operands[1148],
+				&s_operands[1210],
+				&s_operands[1211],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetDefaultInterShapePenaltyINTEL,
 				R"(OpSubgroupAvcMceGetDefaultInterShapePenaltyINTEL)",
-				&s_operands[1143],
-				&s_operands[1144],
+				&s_operands[1206],
+				&s_operands[1207],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceSetInterShapePenaltyINTEL,
 				R"(OpSubgroupAvcMceSetInterShapePenaltyINTEL)",
-				&s_operands[1151],
-				&s_operands[1152],
+				&s_operands[1214],
+				&s_operands[1215],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetDefaultInterDirectionPenaltyINTEL,
 				R"(OpSubgroupAvcMceGetDefaultInterDirectionPenaltyINTEL)",
-				&s_operands[1143],
-				&s_operands[1144],
+				&s_operands[1206],
+				&s_operands[1207],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceSetInterDirectionPenaltyINTEL,
 				R"(OpSubgroupAvcMceSetInterDirectionPenaltyINTEL)",
-				&s_operands[1155],
-				&s_operands[1156],
+				&s_operands[1218],
+				&s_operands[1219],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetDefaultIntraLumaShapePenaltyINTEL,
 				R"(OpSubgroupAvcMceGetDefaultIntraLumaShapePenaltyINTEL)",
-				&s_operands[1143],
-				&s_operands[1144],
+				&s_operands[1206],
+				&s_operands[1207],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetDefaultInterMotionVectorCostTableINTEL,
 				R"(OpSubgroupAvcMceGetDefaultInterMotionVectorCostTableINTEL)",
-				&s_operands[1143],
-				&s_operands[1144],
+				&s_operands[1206],
+				&s_operands[1207],
 				4,
 			},
 			{
@@ -11347,15 +11762,15 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpSubgroupAvcMceSetMotionVectorCostFunctionINTEL,
 				R"(OpSubgroupAvcMceSetMotionVectorCostFunctionINTEL)",
-				&s_operands[1159],
-				&s_operands[1160],
+				&s_operands[1222],
+				&s_operands[1223],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetDefaultIntraLumaModePenaltyINTEL,
 				R"(OpSubgroupAvcMceGetDefaultIntraLumaModePenaltyINTEL)",
-				&s_operands[1143],
-				&s_operands[1144],
+				&s_operands[1206],
+				&s_operands[1207],
 				4,
 			},
 			{
@@ -11375,631 +11790,631 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpSubgroupAvcMceSetAcOnlyHaarINTEL,
 				R"(OpSubgroupAvcMceSetAcOnlyHaarINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceSetSourceInterlacedFieldPolarityINTEL,
 				R"(OpSubgroupAvcMceSetSourceInterlacedFieldPolarityINTEL)",
-				&s_operands[1165],
-				&s_operands[1166],
+				&s_operands[1228],
+				&s_operands[1229],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceSetSingleReferenceInterlacedFieldPolarityINTEL,
 				R"(OpSubgroupAvcMceSetSingleReferenceInterlacedFieldPolarityINTEL)",
-				&s_operands[1169],
-				&s_operands[1170],
+				&s_operands[1232],
+				&s_operands[1233],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceSetDualReferenceInterlacedFieldPolaritiesINTEL,
 				R"(OpSubgroupAvcMceSetDualReferenceInterlacedFieldPolaritiesINTEL)",
-				&s_operands[1173],
-				&s_operands[1174],
+				&s_operands[1236],
+				&s_operands[1237],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceConvertToImePayloadINTEL,
 				R"(OpSubgroupAvcMceConvertToImePayloadINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceConvertToImeResultINTEL,
 				R"(OpSubgroupAvcMceConvertToImeResultINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceConvertToRefPayloadINTEL,
 				R"(OpSubgroupAvcMceConvertToRefPayloadINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceConvertToRefResultINTEL,
 				R"(OpSubgroupAvcMceConvertToRefResultINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceConvertToSicPayloadINTEL,
 				R"(OpSubgroupAvcMceConvertToSicPayloadINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceConvertToSicResultINTEL,
 				R"(OpSubgroupAvcMceConvertToSicResultINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetMotionVectorsINTEL,
 				R"(OpSubgroupAvcMceGetMotionVectorsINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterDistortionsINTEL,
 				R"(OpSubgroupAvcMceGetInterDistortionsINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetBestInterDistortionsINTEL,
 				R"(OpSubgroupAvcMceGetBestInterDistortionsINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterMajorShapeINTEL,
 				R"(OpSubgroupAvcMceGetInterMajorShapeINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterMinorShapeINTEL,
 				R"(OpSubgroupAvcMceGetInterMinorShapeINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterDirectionsINTEL,
 				R"(OpSubgroupAvcMceGetInterDirectionsINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterMotionVectorCountINTEL,
 				R"(OpSubgroupAvcMceGetInterMotionVectorCountINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterReferenceIdsINTEL,
 				R"(OpSubgroupAvcMceGetInterReferenceIdsINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcMceGetInterReferenceInterlacedFieldPolaritiesINTEL,
 				R"(OpSubgroupAvcMceGetInterReferenceInterlacedFieldPolaritiesINTEL)",
-				&s_operands[1178],
-				&s_operands[1179],
+				&s_operands[1241],
+				&s_operands[1242],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeInitializeINTEL,
 				R"(OpSubgroupAvcImeInitializeINTEL)",
-				&s_operands[1183],
-				&s_operands[1184],
+				&s_operands[1246],
+				&s_operands[1247],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeSetSingleReferenceINTEL,
 				R"(OpSubgroupAvcImeSetSingleReferenceINTEL)",
-				&s_operands[1188],
-				&s_operands[1189],
+				&s_operands[1251],
+				&s_operands[1252],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeSetDualReferenceINTEL,
 				R"(OpSubgroupAvcImeSetDualReferenceINTEL)",
-				&s_operands[1193],
-				&s_operands[1194],
+				&s_operands[1256],
+				&s_operands[1257],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeRefWindowSizeINTEL,
 				R"(OpSubgroupAvcImeRefWindowSizeINTEL)",
-				&s_operands[1199],
-				&s_operands[1200],
+				&s_operands[1262],
+				&s_operands[1263],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeAdjustRefOffsetINTEL,
 				R"(OpSubgroupAvcImeAdjustRefOffsetINTEL)",
-				&s_operands[1203],
-				&s_operands[1204],
+				&s_operands[1266],
+				&s_operands[1267],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeConvertToMcePayloadINTEL,
 				R"(OpSubgroupAvcImeConvertToMcePayloadINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeSetMaxMotionVectorCountINTEL,
 				R"(OpSubgroupAvcImeSetMaxMotionVectorCountINTEL)",
-				&s_operands[1209],
-				&s_operands[1210],
+				&s_operands[1272],
+				&s_operands[1273],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeSetUnidirectionalMixDisableINTEL,
 				R"(OpSubgroupAvcImeSetUnidirectionalMixDisableINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeSetEarlySearchTerminationThresholdINTEL,
 				R"(OpSubgroupAvcImeSetEarlySearchTerminationThresholdINTEL)",
-				&s_operands[1213],
-				&s_operands[1214],
+				&s_operands[1276],
+				&s_operands[1277],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeSetWeightedSadINTEL,
 				R"(OpSubgroupAvcImeSetWeightedSadINTEL)",
-				&s_operands[1217],
-				&s_operands[1218],
+				&s_operands[1280],
+				&s_operands[1281],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithSingleReferenceINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithSingleReferenceINTEL)",
-				&s_operands[1221],
-				&s_operands[1222],
+				&s_operands[1284],
+				&s_operands[1285],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithDualReferenceINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithDualReferenceINTEL)",
-				&s_operands[1226],
-				&s_operands[1227],
+				&s_operands[1289],
+				&s_operands[1290],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithSingleReferenceStreaminINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithSingleReferenceStreaminINTEL)",
-				&s_operands[1232],
-				&s_operands[1233],
+				&s_operands[1295],
+				&s_operands[1296],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithDualReferenceStreaminINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithDualReferenceStreaminINTEL)",
-				&s_operands[1238],
-				&s_operands[1239],
+				&s_operands[1301],
+				&s_operands[1302],
 				7,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithSingleReferenceStreamoutINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithSingleReferenceStreamoutINTEL)",
-				&s_operands[1221],
-				&s_operands[1222],
+				&s_operands[1284],
+				&s_operands[1285],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithDualReferenceStreamoutINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithDualReferenceStreamoutINTEL)",
-				&s_operands[1226],
-				&s_operands[1227],
+				&s_operands[1289],
+				&s_operands[1290],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithSingleReferenceStreaminoutINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithSingleReferenceStreaminoutINTEL)",
-				&s_operands[1232],
-				&s_operands[1233],
+				&s_operands[1295],
+				&s_operands[1296],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeEvaluateWithDualReferenceStreaminoutINTEL,
 				R"(OpSubgroupAvcImeEvaluateWithDualReferenceStreaminoutINTEL)",
-				&s_operands[1238],
-				&s_operands[1239],
+				&s_operands[1301],
+				&s_operands[1302],
 				7,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeConvertToMceResultINTEL,
 				R"(OpSubgroupAvcImeConvertToMceResultINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetSingleReferenceStreaminINTEL,
 				R"(OpSubgroupAvcImeGetSingleReferenceStreaminINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetDualReferenceStreaminINTEL,
 				R"(OpSubgroupAvcImeGetDualReferenceStreaminINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeStripSingleReferenceStreamoutINTEL,
 				R"(OpSubgroupAvcImeStripSingleReferenceStreamoutINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeStripDualReferenceStreamoutINTEL,
 				R"(OpSubgroupAvcImeStripDualReferenceStreamoutINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsINTEL,
 				R"(OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeMotionVectorsINTEL)",
-				&s_operands[1245],
-				&s_operands[1246],
+				&s_operands[1308],
+				&s_operands[1309],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeDistortionsINTEL,
 				R"(OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeDistortionsINTEL)",
-				&s_operands[1245],
-				&s_operands[1246],
+				&s_operands[1308],
+				&s_operands[1309],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeReferenceIdsINTEL,
 				R"(OpSubgroupAvcImeGetStreamoutSingleReferenceMajorShapeReferenceIdsINTEL)",
-				&s_operands[1245],
-				&s_operands[1246],
+				&s_operands[1308],
+				&s_operands[1309],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeMotionVectorsINTEL,
 				R"(OpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeMotionVectorsINTEL)",
-				&s_operands[1249],
-				&s_operands[1250],
+				&s_operands[1312],
+				&s_operands[1313],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeDistortionsINTEL,
 				R"(OpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeDistortionsINTEL)",
-				&s_operands[1249],
-				&s_operands[1250],
+				&s_operands[1312],
+				&s_operands[1313],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeReferenceIdsINTEL,
 				R"(OpSubgroupAvcImeGetStreamoutDualReferenceMajorShapeReferenceIdsINTEL)",
-				&s_operands[1249],
-				&s_operands[1250],
+				&s_operands[1312],
+				&s_operands[1313],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetBorderReachedINTEL,
 				R"(OpSubgroupAvcImeGetBorderReachedINTEL)",
-				&s_operands[1254],
-				&s_operands[1255],
+				&s_operands[1317],
+				&s_operands[1318],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetTruncatedSearchIndicationINTEL,
 				R"(OpSubgroupAvcImeGetTruncatedSearchIndicationINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetUnidirectionalEarlySearchTerminationINTEL,
 				R"(OpSubgroupAvcImeGetUnidirectionalEarlySearchTerminationINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetWeightingPatternMinimumMotionVectorINTEL,
 				R"(OpSubgroupAvcImeGetWeightingPatternMinimumMotionVectorINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcImeGetWeightingPatternMinimumDistortionINTEL,
 				R"(OpSubgroupAvcImeGetWeightingPatternMinimumDistortionINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcFmeInitializeINTEL,
 				R"(OpSubgroupAvcFmeInitializeINTEL)",
-				&s_operands[1258],
-				&s_operands[1259],
+				&s_operands[1321],
+				&s_operands[1322],
 				9,
 			},
 			{
 				SpirvOp::OpSubgroupAvcBmeInitializeINTEL,
 				R"(OpSubgroupAvcBmeInitializeINTEL)",
-				&s_operands[1267],
-				&s_operands[1268],
+				&s_operands[1330],
+				&s_operands[1331],
 				10,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefConvertToMcePayloadINTEL,
 				R"(OpSubgroupAvcRefConvertToMcePayloadINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefSetBidirectionalMixDisableINTEL,
 				R"(OpSubgroupAvcRefSetBidirectionalMixDisableINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefSetBilinearFilterEnableINTEL,
 				R"(OpSubgroupAvcRefSetBilinearFilterEnableINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefEvaluateWithSingleReferenceINTEL,
 				R"(OpSubgroupAvcRefEvaluateWithSingleReferenceINTEL)",
-				&s_operands[1221],
-				&s_operands[1222],
+				&s_operands[1284],
+				&s_operands[1285],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefEvaluateWithDualReferenceINTEL,
 				R"(OpSubgroupAvcRefEvaluateWithDualReferenceINTEL)",
-				&s_operands[1226],
-				&s_operands[1227],
+				&s_operands[1289],
+				&s_operands[1290],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefEvaluateWithMultiReferenceINTEL,
 				R"(OpSubgroupAvcRefEvaluateWithMultiReferenceINTEL)",
-				&s_operands[1277],
-				&s_operands[1278],
+				&s_operands[1340],
+				&s_operands[1341],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefEvaluateWithMultiReferenceInterlacedINTEL,
 				R"(OpSubgroupAvcRefEvaluateWithMultiReferenceInterlacedINTEL)",
-				&s_operands[1282],
-				&s_operands[1283],
+				&s_operands[1345],
+				&s_operands[1346],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcRefConvertToMceResultINTEL,
 				R"(OpSubgroupAvcRefConvertToMceResultINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicInitializeINTEL,
 				R"(OpSubgroupAvcSicInitializeINTEL)",
-				&s_operands[1183],
-				&s_operands[1184],
+				&s_operands[1246],
+				&s_operands[1247],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicConfigureSkcINTEL,
 				R"(OpSubgroupAvcSicConfigureSkcINTEL)",
-				&s_operands[1288],
-				&s_operands[1289],
+				&s_operands[1351],
+				&s_operands[1352],
 				8,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicConfigureIpeLumaINTEL,
 				R"(OpSubgroupAvcSicConfigureIpeLumaINTEL)",
-				&s_operands[1296],
-				&s_operands[1297],
+				&s_operands[1359],
+				&s_operands[1360],
 				10,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicConfigureIpeLumaChromaINTEL,
 				R"(OpSubgroupAvcSicConfigureIpeLumaChromaINTEL)",
-				&s_operands[1306],
-				&s_operands[1307],
+				&s_operands[1369],
+				&s_operands[1370],
 				13,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetMotionVectorMaskINTEL,
 				R"(OpSubgroupAvcSicGetMotionVectorMaskINTEL)",
-				&s_operands[1319],
-				&s_operands[1320],
+				&s_operands[1382],
+				&s_operands[1383],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicConvertToMcePayloadINTEL,
 				R"(OpSubgroupAvcSicConvertToMcePayloadINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicSetIntraLumaShapePenaltyINTEL,
 				R"(OpSubgroupAvcSicSetIntraLumaShapePenaltyINTEL)",
-				&s_operands[1151],
-				&s_operands[1152],
+				&s_operands[1214],
+				&s_operands[1215],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicSetIntraLumaModeCostFunctionINTEL,
 				R"(OpSubgroupAvcSicSetIntraLumaModeCostFunctionINTEL)",
-				&s_operands[1323],
-				&s_operands[1324],
+				&s_operands[1386],
+				&s_operands[1387],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicSetIntraChromaModeCostFunctionINTEL,
 				R"(OpSubgroupAvcSicSetIntraChromaModeCostFunctionINTEL)",
-				&s_operands[1329],
-				&s_operands[1330],
+				&s_operands[1392],
+				&s_operands[1393],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicSetBilinearFilterEnableINTEL,
 				R"(OpSubgroupAvcSicSetBilinearFilterEnableINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL,
 				R"(OpSubgroupAvcSicSetSkcForwardTransformEnableINTEL)",
-				&s_operands[1333],
-				&s_operands[1334],
+				&s_operands[1396],
+				&s_operands[1397],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicSetBlockBasedRawSkipSadINTEL,
 				R"(OpSubgroupAvcSicSetBlockBasedRawSkipSadINTEL)",
-				&s_operands[1337],
-				&s_operands[1338],
+				&s_operands[1400],
+				&s_operands[1401],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicEvaluateIpeINTEL,
 				R"(OpSubgroupAvcSicEvaluateIpeINTEL)",
-				&s_operands[1341],
-				&s_operands[1342],
+				&s_operands[1404],
+				&s_operands[1405],
 				4,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicEvaluateWithSingleReferenceINTEL,
 				R"(OpSubgroupAvcSicEvaluateWithSingleReferenceINTEL)",
-				&s_operands[1221],
-				&s_operands[1222],
+				&s_operands[1284],
+				&s_operands[1285],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicEvaluateWithDualReferenceINTEL,
 				R"(OpSubgroupAvcSicEvaluateWithDualReferenceINTEL)",
-				&s_operands[1226],
-				&s_operands[1227],
+				&s_operands[1289],
+				&s_operands[1290],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicEvaluateWithMultiReferenceINTEL,
 				R"(OpSubgroupAvcSicEvaluateWithMultiReferenceINTEL)",
-				&s_operands[1277],
-				&s_operands[1278],
+				&s_operands[1340],
+				&s_operands[1341],
 				5,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicEvaluateWithMultiReferenceInterlacedINTEL,
 				R"(OpSubgroupAvcSicEvaluateWithMultiReferenceInterlacedINTEL)",
-				&s_operands[1282],
-				&s_operands[1283],
+				&s_operands[1345],
+				&s_operands[1346],
 				6,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicConvertToMceResultINTEL,
 				R"(OpSubgroupAvcSicConvertToMceResultINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetIpeLumaShapeINTEL,
 				R"(OpSubgroupAvcSicGetIpeLumaShapeINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetBestIpeLumaDistortionINTEL,
 				R"(OpSubgroupAvcSicGetBestIpeLumaDistortionINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetBestIpeChromaDistortionINTEL,
 				R"(OpSubgroupAvcSicGetBestIpeChromaDistortionINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetPackedIpeLumaModesINTEL,
 				R"(OpSubgroupAvcSicGetPackedIpeLumaModesINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetIpeChromaModeINTEL,
 				R"(OpSubgroupAvcSicGetIpeChromaModeINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetPackedSkcLumaCountThresholdINTEL,
 				R"(OpSubgroupAvcSicGetPackedSkcLumaCountThresholdINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetPackedSkcLumaSumThresholdINTEL,
 				R"(OpSubgroupAvcSicGetPackedSkcLumaSumThresholdINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpSubgroupAvcSicGetInterRawSadsINTEL,
 				R"(OpSubgroupAvcSicGetInterRawSadsINTEL)",
-				&s_operands[711],
-				&s_operands[712],
+				&s_operands[730],
+				&s_operands[731],
 				3,
 			},
 			{
 				SpirvOp::OpVariableLengthArrayINTEL,
 				R"(OpVariableLengthArrayINTEL)",
-				&s_operands[1345],
-				&s_operands[1346],
+				&s_operands[1408],
+				&s_operands[1409],
 				3,
 			},
 			{
@@ -12012,400 +12427,400 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpRestoreMemoryINTEL,
 				R"(OpRestoreMemoryINTEL)",
-				&s_operands[1103],
+				&s_operands[1166],
 				nullptr,
 				1,
 			},
 			{
 				SpirvOp::OpArbitraryFloatSinCosPiALTERA,
 				R"(OpArbitraryFloatSinCosPiALTERA)",
-				&s_operands[1348],
-				&s_operands[1349],
+				&s_operands[1411],
+				&s_operands[1412],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatCastALTERA,
 				R"(OpArbitraryFloatCastALTERA)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatCastFromIntALTERA,
 				R"(OpArbitraryFloatCastFromIntALTERA)",
-				&s_operands[1364],
-				&s_operands[1365],
+				&s_operands[1427],
+				&s_operands[1428],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatCastToIntALTERA,
 				R"(OpArbitraryFloatCastToIntALTERA)",
-				&s_operands[1372],
-				&s_operands[1373],
+				&s_operands[1435],
+				&s_operands[1436],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatAddALTERA,
 				R"(OpArbitraryFloatAddALTERA)",
-				&s_operands[1380],
-				&s_operands[1381],
+				&s_operands[1443],
+				&s_operands[1444],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatSubALTERA,
 				R"(OpArbitraryFloatSubALTERA)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatMulALTERA,
 				R"(OpArbitraryFloatMulALTERA)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatDivALTERA,
 				R"(OpArbitraryFloatDivALTERA)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatGTALTERA,
 				R"(OpArbitraryFloatGTALTERA)",
-				&s_operands[1380],
-				&s_operands[1381],
+				&s_operands[1443],
+				&s_operands[1444],
 				6,
 			},
 			{
 				SpirvOp::OpArbitraryFloatGEALTERA,
 				R"(OpArbitraryFloatGEALTERA)",
-				&s_operands[1380],
-				&s_operands[1381],
+				&s_operands[1443],
+				&s_operands[1444],
 				6,
 			},
 			{
 				SpirvOp::OpArbitraryFloatLTALTERA,
 				R"(OpArbitraryFloatLTALTERA)",
-				&s_operands[1380],
-				&s_operands[1381],
+				&s_operands[1443],
+				&s_operands[1444],
 				6,
 			},
 			{
 				SpirvOp::OpArbitraryFloatLEALTERA,
 				R"(OpArbitraryFloatLEALTERA)",
-				&s_operands[1380],
-				&s_operands[1381],
+				&s_operands[1443],
+				&s_operands[1444],
 				6,
 			},
 			{
 				SpirvOp::OpArbitraryFloatEQALTERA,
 				R"(OpArbitraryFloatEQALTERA)",
-				&s_operands[1380],
-				&s_operands[1381],
+				&s_operands[1443],
+				&s_operands[1444],
 				6,
 			},
 			{
 				SpirvOp::OpArbitraryFloatRecipALTERA,
 				R"(OpArbitraryFloatRecipALTERA)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatRSqrtALTERA,
 				R"(OpArbitraryFloatRSqrtALTERA)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatCbrtALTERA,
 				R"(OpArbitraryFloatCbrtALTERA)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatHypotALTERA,
 				R"(OpArbitraryFloatHypotALTERA)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatSqrtALTERA,
 				R"(OpArbitraryFloatSqrtALTERA)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatLogINTEL,
 				R"(OpArbitraryFloatLogINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatLog2INTEL,
 				R"(OpArbitraryFloatLog2INTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatLog10INTEL,
 				R"(OpArbitraryFloatLog10INTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatLog1pINTEL,
 				R"(OpArbitraryFloatLog1pINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatExpINTEL,
 				R"(OpArbitraryFloatExpINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatExp2INTEL,
 				R"(OpArbitraryFloatExp2INTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatExp10INTEL,
 				R"(OpArbitraryFloatExp10INTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatExpm1INTEL,
 				R"(OpArbitraryFloatExpm1INTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatSinINTEL,
 				R"(OpArbitraryFloatSinINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatCosINTEL,
 				R"(OpArbitraryFloatCosINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatSinCosINTEL,
 				R"(OpArbitraryFloatSinCosINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatSinPiINTEL,
 				R"(OpArbitraryFloatSinPiINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatCosPiINTEL,
 				R"(OpArbitraryFloatCosPiINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatASinINTEL,
 				R"(OpArbitraryFloatASinINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatASinPiINTEL,
 				R"(OpArbitraryFloatASinPiINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatACosINTEL,
 				R"(OpArbitraryFloatACosINTEL)",
-				&s_operands[1400],
-				&s_operands[1401],
+				&s_operands[1463],
+				&s_operands[1464],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatACosPiINTEL,
 				R"(OpArbitraryFloatACosPiINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatATanINTEL,
 				R"(OpArbitraryFloatATanINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatATanPiINTEL,
 				R"(OpArbitraryFloatATanPiINTEL)",
-				&s_operands[1356],
-				&s_operands[1357],
+				&s_operands[1419],
+				&s_operands[1420],
 				8,
 			},
 			{
 				SpirvOp::OpArbitraryFloatATan2INTEL,
 				R"(OpArbitraryFloatATan2INTEL)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatPowINTEL,
 				R"(OpArbitraryFloatPowINTEL)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatPowRINTEL,
 				R"(OpArbitraryFloatPowRINTEL)",
-				&s_operands[1390],
-				&s_operands[1391],
+				&s_operands[1453],
+				&s_operands[1454],
 				10,
 			},
 			{
 				SpirvOp::OpArbitraryFloatPowNINTEL,
 				R"(OpArbitraryFloatPowNINTEL)",
-				&s_operands[1408],
-				&s_operands[1409],
+				&s_operands[1471],
+				&s_operands[1472],
 				10,
 			},
 			{
 				SpirvOp::OpLoopControlINTEL,
 				R"(OpLoopControlINTEL)",
-				&s_operands[1418],
+				&s_operands[1481],
 				nullptr,
 				1,
 			},
 			{
 				SpirvOp::OpAliasDomainDeclINTEL,
 				R"(OpAliasDomainDeclINTEL)",
-				&s_operands[1419],
-				&s_operands[1419],
-				2,
+				&s_operands[1],
+				&s_operands[1],
+				1,
 			},
 			{
 				SpirvOp::OpAliasScopeDeclINTEL,
 				R"(OpAliasScopeDeclINTEL)",
-				&s_operands[1421],
-				&s_operands[1421],
-				3,
+				&s_operands[1482],
+				&s_operands[1482],
+				2,
 			},
 			{
 				SpirvOp::OpAliasScopeListDeclINTEL,
 				R"(OpAliasScopeListDeclINTEL)",
-				&s_operands[1424],
-				&s_operands[1424],
+				&s_operands[1484],
+				&s_operands[1484],
 				2,
 			},
 			{
 				SpirvOp::OpFixedSqrtALTERA,
 				R"(OpFixedSqrtALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedRecipALTERA,
 				R"(OpFixedRecipALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedRsqrtALTERA,
 				R"(OpFixedRsqrtALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedSinALTERA,
 				R"(OpFixedSinALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedCosALTERA,
 				R"(OpFixedCosALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedSinCosALTERA,
 				R"(OpFixedSinCosALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedSinPiALTERA,
 				R"(OpFixedSinPiALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedCosPiALTERA,
 				R"(OpFixedCosPiALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedSinCosPiALTERA,
 				R"(OpFixedSinCosPiALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedLogALTERA,
 				R"(OpFixedLogALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
 				SpirvOp::OpFixedExpALTERA,
 				R"(OpFixedExpALTERA)",
-				&s_operands[1426],
-				&s_operands[1427],
+				&s_operands[1486],
+				&s_operands[1487],
 				8,
 			},
 			{
@@ -12439,8 +12854,8 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpFPGARegALTERA,
 				R"(OpFPGARegALTERA)",
-				&s_operands[841],
-				&s_operands[842],
+				&s_operands[872],
+				&s_operands[873],
 				3,
 			},
 			{
@@ -12572,8 +12987,8 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpTypeBufferSurfaceINTEL,
 				R"(OpTypeBufferSurfaceINTEL)",
-				&s_operands[1434],
-				&s_operands[1434],
+				&s_operands[1494],
+				&s_operands[1494],
 				2,
 			},
 			{
@@ -12614,20 +13029,20 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpConvertBF16ToFINTEL,
 				R"(OpConvertBF16ToFINTEL)",
-				&s_operands[1436],
-				&s_operands[1437],
+				&s_operands[1496],
+				&s_operands[1497],
 				3,
 			},
 			{
-				SpirvOp::OpControlBarrierArriveINTEL,
-				R"(OpControlBarrierArriveINTEL)",
+				SpirvOp::OpControlBarrierArriveEXT,
+				R"(OpControlBarrierArriveEXT)",
 				&s_operands[280],
 				nullptr,
 				3,
 			},
 			{
-				SpirvOp::OpControlBarrierWaitINTEL,
-				R"(OpControlBarrierWaitINTEL)",
+				SpirvOp::OpControlBarrierWaitEXT,
+				R"(OpControlBarrierWaitEXT)",
 				&s_operands[280],
 				nullptr,
 				3,
@@ -12642,28 +13057,28 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpTaskSequenceCreateALTERA,
 				R"(OpTaskSequenceCreateALTERA)",
-				&s_operands[1439],
-				&s_operands[1440],
+				&s_operands[1499],
+				&s_operands[1500],
 				7,
 			},
 			{
 				SpirvOp::OpTaskSequenceAsyncALTERA,
 				R"(OpTaskSequenceAsyncALTERA)",
-				&s_operands[1446],
+				&s_operands[1506],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpTaskSequenceGetALTERA,
 				R"(OpTaskSequenceGetALTERA)",
-				&s_operands[1448],
-				&s_operands[1449],
+				&s_operands[1508],
+				&s_operands[1509],
 				3,
 			},
 			{
 				SpirvOp::OpTaskSequenceReleaseALTERA,
 				R"(OpTaskSequenceReleaseALTERA)",
-				&s_operands[1446],
+				&s_operands[1506],
 				nullptr,
 				1,
 			},
@@ -12675,130 +13090,158 @@ Condition 1, Operand 1, +
 				1,
 			},
 			{
+				SpirvOp::OpSubgroupBitcastShuffleINTEL,
+				R"(OpSubgroupBitcastShuffleINTEL)",
+				&s_operands[166],
+				&s_operands[167],
+				3,
+			},
+			{
+				SpirvOp::OpStochasticRoundFToFINTEL,
+				R"(OpStochasticRoundFToFINTEL)",
+				&s_operands[1511],
+				&s_operands[1512],
+				5,
+			},
+			{
+				SpirvOp::OpClampStochasticRoundFToSINTEL,
+				R"(OpClampStochasticRoundFToSINTEL)",
+				&s_operands[1511],
+				&s_operands[1512],
+				5,
+			},
+			{
 				SpirvOp::OpSubgroupBlockPrefetchINTEL,
 				R"(OpSubgroupBlockPrefetchINTEL)",
-				&s_operands[1451],
+				&s_operands[1516],
 				nullptr,
 				3,
 			},
 			{
 				SpirvOp::OpSubgroup2DBlockLoadINTEL,
 				R"(OpSubgroup2DBlockLoadINTEL)",
-				&s_operands[1454],
+				&s_operands[1519],
 				nullptr,
 				10,
 			},
 			{
 				SpirvOp::OpSubgroup2DBlockLoadTransformINTEL,
 				R"(OpSubgroup2DBlockLoadTransformINTEL)",
-				&s_operands[1454],
+				&s_operands[1519],
 				nullptr,
 				10,
 			},
 			{
 				SpirvOp::OpSubgroup2DBlockLoadTransposeINTEL,
 				R"(OpSubgroup2DBlockLoadTransposeINTEL)",
-				&s_operands[1454],
+				&s_operands[1519],
 				nullptr,
 				10,
 			},
 			{
 				SpirvOp::OpSubgroup2DBlockPrefetchINTEL,
 				R"(OpSubgroup2DBlockPrefetchINTEL)",
-				&s_operands[1454],
+				&s_operands[1519],
 				nullptr,
 				9,
 			},
 			{
 				SpirvOp::OpSubgroup2DBlockStoreINTEL,
 				R"(OpSubgroup2DBlockStoreINTEL)",
-				&s_operands[1464],
+				&s_operands[1529],
 				nullptr,
 				10,
 			},
 			{
 				SpirvOp::OpSubgroupMatrixMultiplyAccumulateINTEL,
 				R"(OpSubgroupMatrixMultiplyAccumulateINTEL)",
-				&s_operands[1474],
-				&s_operands[1475],
+				&s_operands[1539],
+				&s_operands[1540],
 				7,
 			},
 			{
 				SpirvOp::OpBitwiseFunctionINTEL,
 				R"(OpBitwiseFunctionINTEL)",
-				&s_operands[1481],
-				&s_operands[1482],
+				&s_operands[1546],
+				&s_operands[1547],
 				6,
 			},
 			{
 				SpirvOp::OpUntypedVariableLengthArrayINTEL,
 				R"(OpUntypedVariableLengthArrayINTEL)",
-				&s_operands[1487],
-				&s_operands[1488],
+				&s_operands[1552],
+				&s_operands[1553],
 				4,
 			},
 			{
 				SpirvOp::OpConditionalExtensionINTEL,
 				R"(OpConditionalExtensionINTEL)",
-				&s_operands[1491],
+				&s_operands[1556],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpConditionalEntryPointINTEL,
 				R"(OpConditionalEntryPointINTEL)",
-				&s_operands[1493],
+				&s_operands[1558],
 				nullptr,
 				5,
 			},
 			{
 				SpirvOp::OpConditionalCapabilityINTEL,
 				R"(OpConditionalCapabilityINTEL)",
-				&s_operands[1498],
+				&s_operands[1563],
 				nullptr,
 				2,
 			},
 			{
 				SpirvOp::OpSpecConstantTargetINTEL,
 				R"(OpSpecConstantTargetINTEL)",
-				&s_operands[1500],
-				&s_operands[1501],
+				&s_operands[1565],
+				&s_operands[1566],
 				4,
 			},
 			{
 				SpirvOp::OpSpecConstantArchitectureINTEL,
 				R"(OpSpecConstantArchitectureINTEL)",
-				&s_operands[1504],
-				&s_operands[1505],
+				&s_operands[1569],
+				&s_operands[1570],
 				6,
 			},
 			{
 				SpirvOp::OpSpecConstantCapabilitiesINTEL,
 				R"(OpSpecConstantCapabilitiesINTEL)",
-				&s_operands[1510],
-				&s_operands[1511],
+				&s_operands[1575],
+				&s_operands[1576],
 				3,
 			},
 			{
 				SpirvOp::OpConditionalCopyObjectINTEL,
 				R"(OpConditionalCopyObjectINTEL)",
-				&s_operands[1513],
-				&s_operands[1514],
+				&s_operands[1578],
+				&s_operands[1579],
 				3,
 			},
 			{
 				SpirvOp::OpPredicatedLoadINTEL,
 				R"(OpPredicatedLoadINTEL)",
-				&s_operands[1516],
-				&s_operands[1517],
+				&s_operands[1581],
+				&s_operands[1582],
 				6,
 			},
 			{
 				SpirvOp::OpPredicatedStoreINTEL,
 				R"(OpPredicatedStoreINTEL)",
-				&s_operands[1522],
+				&s_operands[1587],
 				nullptr,
 				4,
+			},
+			{
+				SpirvOp::OpPauseINTEL,
+				R"(OpPauseINTEL)",
+				&s_operands[1591],
+				nullptr,
+				1,
 			},
 			{
 				SpirvOp::OpGroupIMulKHR,
@@ -12857,6 +13300,13 @@ Condition 1, Operand 1, +
 				5,
 			},
 			{
+				SpirvOp::OpClampConvertFToSINTEL,
+				R"(OpClampConvertFToSINTEL)",
+				&s_operands[215],
+				&s_operands[216],
+				3,
+			},
+			{
 				SpirvOp::OpRoundFToTF32INTEL,
 				R"(OpRoundFToTF32INTEL)",
 				&s_operands[206],
@@ -12866,14 +13316,14 @@ Condition 1, Operand 1, +
 			{
 				SpirvOp::OpMaskedGatherINTEL,
 				R"(OpMaskedGatherINTEL)",
-				&s_operands[1526],
-				&s_operands[1527],
+				&s_operands[1592],
+				&s_operands[1593],
 				6,
 			},
 			{
 				SpirvOp::OpMaskedScatterINTEL,
 				R"(OpMaskedScatterINTEL)",
-				&s_operands[1532],
+				&s_operands[1598],
 				nullptr,
 				4,
 			},
@@ -12997,14 +13447,14 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::Radians,
 				R"(Radians)",
-				&s_operands[1536],
+				&s_operands[1602],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::Degrees,
 				R"(Degrees)",
-				&s_operands[1537],
+				&s_operands[1603],
 				nullptr,
 				1,
 			},
@@ -13046,7 +13496,7 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::Atan,
 				R"(Atan)",
-				&s_operands[1538],
+				&s_operands[1604],
 				nullptr,
 				1,
 			},
@@ -13095,7 +13545,7 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::Atan2,
 				R"(Atan2)",
-				&s_operands[1539],
+				&s_operands[1605],
 				nullptr,
 				2,
 			},
@@ -13165,7 +13615,7 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::Modf,
 				R"(Modf)",
-				&s_operands[1541],
+				&s_operands[1607],
 				nullptr,
 				2,
 			},
@@ -13221,63 +13671,63 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::FClamp,
 				R"(FClamp)",
-				&s_operands[1543],
+				&s_operands[1609],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::UClamp,
 				R"(UClamp)",
-				&s_operands[1543],
+				&s_operands[1609],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::SClamp,
 				R"(SClamp)",
-				&s_operands[1543],
+				&s_operands[1609],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::FMix,
 				R"(FMix)",
-				&s_operands[1546],
+				&s_operands[1612],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::IMix,
 				R"(IMix)",
-				&s_operands[1546],
+				&s_operands[1612],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::Step,
 				R"(Step)",
-				&s_operands[1549],
+				&s_operands[1615],
 				nullptr,
 				2,
 			},
 			{
 				SpirvGlslStd450Op::SmoothStep,
 				R"(SmoothStep)",
-				&s_operands[1551],
+				&s_operands[1617],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::Fma,
 				R"(Fma)",
-				&s_operands[1554],
+				&s_operands[1620],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::Frexp,
 				R"(Frexp)",
-				&s_operands[1557],
+				&s_operands[1623],
 				nullptr,
 				2,
 			},
@@ -13291,91 +13741,91 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::Ldexp,
 				R"(Ldexp)",
-				&s_operands[1557],
+				&s_operands[1623],
 				nullptr,
 				2,
 			},
 			{
 				SpirvGlslStd450Op::PackSnorm4x8,
 				R"(PackSnorm4x8)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::PackUnorm4x8,
 				R"(PackUnorm4x8)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::PackSnorm2x16,
 				R"(PackSnorm2x16)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::PackUnorm2x16,
 				R"(PackUnorm2x16)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::PackHalf2x16,
 				R"(PackHalf2x16)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::PackDouble2x32,
 				R"(PackDouble2x32)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::UnpackSnorm2x16,
 				R"(UnpackSnorm2x16)",
-				&s_operands[1039],
+				&s_operands[1074],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::UnpackUnorm2x16,
 				R"(UnpackUnorm2x16)",
-				&s_operands[1039],
+				&s_operands[1074],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::UnpackHalf2x16,
 				R"(UnpackHalf2x16)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::UnpackSnorm4x8,
 				R"(UnpackSnorm4x8)",
-				&s_operands[1039],
+				&s_operands[1074],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::UnpackUnorm4x8,
 				R"(UnpackUnorm4x8)",
-				&s_operands[1039],
+				&s_operands[1074],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::UnpackDouble2x32,
 				R"(UnpackDouble2x32)",
-				&s_operands[1559],
+				&s_operands[1625],
 				nullptr,
 				1,
 			},
@@ -13389,7 +13839,7 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::Distance,
 				R"(Distance)",
-				&s_operands[1560],
+				&s_operands[1626],
 				nullptr,
 				2,
 			},
@@ -13410,21 +13860,21 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::FaceForward,
 				R"(FaceForward)",
-				&s_operands[1562],
+				&s_operands[1628],
 				nullptr,
 				3,
 			},
 			{
 				SpirvGlslStd450Op::Reflect,
 				R"(Reflect)",
-				&s_operands[1565],
+				&s_operands[1631],
 				nullptr,
 				2,
 			},
 			{
 				SpirvGlslStd450Op::Refract,
 				R"(Refract)",
-				&s_operands[1567],
+				&s_operands[1633],
 				nullptr,
 				3,
 			},
@@ -13452,21 +13902,21 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::InterpolateAtCentroid,
 				R"(InterpolateAtCentroid)",
-				&s_operands[1570],
+				&s_operands[1636],
 				nullptr,
 				1,
 			},
 			{
 				SpirvGlslStd450Op::InterpolateAtSample,
 				R"(InterpolateAtSample)",
-				&s_operands[1571],
+				&s_operands[1637],
 				nullptr,
 				2,
 			},
 			{
 				SpirvGlslStd450Op::InterpolateAtOffset,
 				R"(InterpolateAtOffset)",
-				&s_operands[1573],
+				&s_operands[1639],
 				nullptr,
 				2,
 			},
@@ -13487,7 +13937,7 @@ Condition 1, Operand 1, +
 			{
 				SpirvGlslStd450Op::NClamp,
 				R"(NClamp)",
-				&s_operands[1543],
+				&s_operands[1609],
 				nullptr,
 				3,
 			},
@@ -13496,6 +13946,11 @@ Condition 1, Operand 1, +
 
 	
 	std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands([[maybe_unused]] SpirvAccessQualifier kind)
+	{
+		return { nullptr, 0 };
+	}
+	
+	std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands([[maybe_unused]] SpirvAccessShape kind)
 	{
 		return { nullptr, 0 };
 	}
@@ -13540,161 +13995,163 @@ Condition 1, Operand 1, +
 		switch(kind)
 		{
 			case SpirvDecoration::SpecId:
-				return { &s_operands[1615], 1 };
+				return { &s_operands[1681], 1 };
 			case SpirvDecoration::ArrayStride:
-				return { &s_operands[1616], 1 };
+				return { &s_operands[1682], 1 };
 			case SpirvDecoration::MatrixStride:
-				return { &s_operands[1617], 1 };
+				return { &s_operands[1683], 1 };
 			case SpirvDecoration::BuiltIn:
-				return { &s_operands[1618], 1 };
+				return { &s_operands[1684], 1 };
 			case SpirvDecoration::UniformId:
 				return { &s_operands[280], 1 };
 			case SpirvDecoration::Stream:
-				return { &s_operands[1619], 1 };
-			case SpirvDecoration::Location:
-				return { &s_operands[1620], 1 };
-			case SpirvDecoration::Component:
-				return { &s_operands[1621], 1 };
-			case SpirvDecoration::Index:
-				return { &s_operands[1622], 1 };
-			case SpirvDecoration::Binding:
-				return { &s_operands[1623], 1 };
-			case SpirvDecoration::DescriptorSet:
-				return { &s_operands[1624], 1 };
-			case SpirvDecoration::Offset:
-				return { &s_operands[1625], 1 };
-			case SpirvDecoration::XfbBuffer:
-				return { &s_operands[1626], 1 };
-			case SpirvDecoration::XfbStride:
-				return { &s_operands[1627], 1 };
-			case SpirvDecoration::FuncParamAttr:
-				return { &s_operands[1628], 1 };
-			case SpirvDecoration::FPRoundingMode:
-				return { &s_operands[1629], 1 };
-			case SpirvDecoration::FPFastMathMode:
-				return { &s_operands[1630], 1 };
-			case SpirvDecoration::LinkageAttributes:
-				return { &s_operands[1631], 2 };
-			case SpirvDecoration::InputAttachmentIndex:
-				return { &s_operands[1633], 1 };
-			case SpirvDecoration::Alignment:
-				return { &s_operands[1529], 1 };
-			case SpirvDecoration::MaxByteOffset:
-				return { &s_operands[1634], 1 };
-			case SpirvDecoration::AlignmentId:
-				return { &s_operands[1635], 1 };
-			case SpirvDecoration::MaxByteOffsetId:
-				return { &s_operands[1636], 1 };
-			case SpirvDecoration::NodeSharesPayloadLimitsWithAMDX:
-				return { &s_operands[710], 1 };
-			case SpirvDecoration::NodeMaxPayloadsAMDX:
-				return { &s_operands[1637], 1 };
-			case SpirvDecoration::PayloadNodeNameAMDX:
-				return { &s_operands[1597], 1 };
-			case SpirvDecoration::PayloadNodeBaseIndexAMDX:
-				return { &s_operands[1638], 1 };
-			case SpirvDecoration::PayloadNodeArraySizeAMDX:
-				return { &s_operands[1639], 1 };
-			case SpirvDecoration::ArrayStrideIdEXT:
-				return { &s_operands[1640], 1 };
-			case SpirvDecoration::OffsetIdEXT:
-				return { &s_operands[1641], 1 };
-			case SpirvDecoration::SecondaryViewportRelativeNV:
-				return { &s_operands[1642], 1 };
-			case SpirvDecoration::MemberOffsetNV:
-				return { &s_operands[1643], 1 };
-			case SpirvDecoration::BankNV:
-				return { &s_operands[1644], 1 };
-			case SpirvDecoration::SIMTCallINTEL:
-				return { &s_operands[1645], 1 };
-			case SpirvDecoration::ClobberINTEL:
-				return { &s_operands[1646], 1 };
-			case SpirvDecoration::FuncParamIOKindINTEL:
-				return { &s_operands[1647], 1 };
-			case SpirvDecoration::GlobalVariableOffsetINTEL:
-				return { &s_operands[1642], 1 };
-			case SpirvDecoration::CounterBuffer:
-				return { &s_operands[1648], 1 };
-			case SpirvDecoration::UserSemantic:
-				return { &s_operands[1649], 1 };
-			case SpirvDecoration::UserTypeGOOGLE:
-				return { &s_operands[1650], 1 };
-			case SpirvDecoration::FunctionRoundingModeINTEL:
-				return { &s_operands[1651], 2 };
-			case SpirvDecoration::FunctionDenormModeINTEL:
-				return { &s_operands[1653], 2 };
-			case SpirvDecoration::MemoryALTERA:
-				return { &s_operands[1655], 1 };
-			case SpirvDecoration::NumbanksALTERA:
-				return { &s_operands[1656], 1 };
-			case SpirvDecoration::BankwidthALTERA:
-				return { &s_operands[1657], 1 };
-			case SpirvDecoration::MaxPrivateCopiesALTERA:
-				return { &s_operands[1658], 1 };
-			case SpirvDecoration::MaxReplicatesALTERA:
-				return { &s_operands[1659], 1 };
-			case SpirvDecoration::MergeALTERA:
-				return { &s_operands[1660], 2 };
-			case SpirvDecoration::BankBitsALTERA:
-				return { &s_operands[1662], 1 };
-			case SpirvDecoration::ForcePow2DepthALTERA:
-				return { &s_operands[1663], 1 };
-			case SpirvDecoration::StridesizeALTERA:
-				return { &s_operands[1664], 1 };
-			case SpirvDecoration::WordsizeALTERA:
-				return { &s_operands[1665], 1 };
-			case SpirvDecoration::CacheSizeALTERA:
-				return { &s_operands[1666], 1 };
-			case SpirvDecoration::PrefetchALTERA:
-				return { &s_operands[1667], 1 };
-			case SpirvDecoration::MathOpDSPModeALTERA:
-				return { &s_operands[1668], 2 };
-			case SpirvDecoration::AliasScopeINTEL:
-				return { &s_operands[1670], 1 };
-			case SpirvDecoration::NoAliasINTEL:
-				return { &s_operands[1670], 1 };
-			case SpirvDecoration::InitiationIntervalALTERA:
-				return { &s_operands[1671], 1 };
-			case SpirvDecoration::MaxConcurrencyALTERA:
-				return { &s_operands[1672], 1 };
-			case SpirvDecoration::PipelineEnableALTERA:
-				return { &s_operands[1673], 1 };
-			case SpirvDecoration::BufferLocationALTERA:
-				return { &s_operands[1674], 1 };
-			case SpirvDecoration::IOPipeStorageALTERA:
-				return { &s_operands[1675], 1 };
-			case SpirvDecoration::FunctionFloatingPointModeINTEL:
-				return { &s_operands[1676], 2 };
-			case SpirvDecoration::FPMaxErrorDecorationINTEL:
-				return { &s_operands[1678], 1 };
-			case SpirvDecoration::LatencyControlLabelALTERA:
-				return { &s_operands[1679], 1 };
-			case SpirvDecoration::LatencyControlConstraintALTERA:
-				return { &s_operands[1680], 3 };
-			case SpirvDecoration::MMHostInterfaceAddressWidthALTERA:
-				return { &s_operands[1683], 1 };
-			case SpirvDecoration::MMHostInterfaceDataWidthALTERA:
-				return { &s_operands[1684], 1 };
-			case SpirvDecoration::MMHostInterfaceLatencyALTERA:
 				return { &s_operands[1685], 1 };
-			case SpirvDecoration::MMHostInterfaceReadWriteModeALTERA:
+			case SpirvDecoration::Location:
 				return { &s_operands[1686], 1 };
-			case SpirvDecoration::MMHostInterfaceMaxBurstALTERA:
+			case SpirvDecoration::Component:
 				return { &s_operands[1687], 1 };
-			case SpirvDecoration::MMHostInterfaceWaitRequestALTERA:
+			case SpirvDecoration::Index:
 				return { &s_operands[1688], 1 };
-			case SpirvDecoration::HostAccessINTEL:
-				return { &s_operands[1689], 2 };
-			case SpirvDecoration::InitModeALTERA:
+			case SpirvDecoration::Binding:
+				return { &s_operands[1689], 1 };
+			case SpirvDecoration::DescriptorSet:
+				return { &s_operands[1690], 1 };
+			case SpirvDecoration::Offset:
 				return { &s_operands[1691], 1 };
-			case SpirvDecoration::ImplementInRegisterMapALTERA:
+			case SpirvDecoration::XfbBuffer:
 				return { &s_operands[1692], 1 };
+			case SpirvDecoration::XfbStride:
+				return { &s_operands[1693], 1 };
+			case SpirvDecoration::FuncParamAttr:
+				return { &s_operands[1694], 1 };
+			case SpirvDecoration::FPRoundingMode:
+				return { &s_operands[1695], 1 };
+			case SpirvDecoration::FPFastMathMode:
+				return { &s_operands[1696], 1 };
+			case SpirvDecoration::LinkageAttributes:
+				return { &s_operands[1697], 2 };
+			case SpirvDecoration::InputAttachmentIndex:
+				return { &s_operands[1699], 1 };
+			case SpirvDecoration::Alignment:
+				return { &s_operands[1595], 1 };
+			case SpirvDecoration::MaxByteOffset:
+				return { &s_operands[1700], 1 };
+			case SpirvDecoration::AlignmentId:
+				return { &s_operands[1701], 1 };
+			case SpirvDecoration::MaxByteOffsetId:
+				return { &s_operands[1702], 1 };
+			case SpirvDecoration::NodeSharesPayloadLimitsWithAMDX:
+				return { &s_operands[729], 1 };
+			case SpirvDecoration::NodeMaxPayloadsAMDX:
+				return { &s_operands[1703], 1 };
+			case SpirvDecoration::PayloadNodeNameAMDX:
+				return { &s_operands[1663], 1 };
+			case SpirvDecoration::PayloadNodeBaseIndexAMDX:
+				return { &s_operands[1704], 1 };
+			case SpirvDecoration::PayloadNodeArraySizeAMDX:
+				return { &s_operands[1705], 1 };
+			case SpirvDecoration::ArrayStrideIdEXT:
+				return { &s_operands[1706], 1 };
+			case SpirvDecoration::OffsetIdEXT:
+				return { &s_operands[1707], 1 };
+			case SpirvDecoration::SecondaryViewportRelativeNV:
+				return { &s_operands[1708], 1 };
+			case SpirvDecoration::MemberOffsetNV:
+				return { &s_operands[1709], 1 };
+			case SpirvDecoration::BankNV:
+				return { &s_operands[1710], 1 };
+			case SpirvDecoration::SIMTCallINTEL:
+				return { &s_operands[1711], 1 };
+			case SpirvDecoration::ClobberINTEL:
+				return { &s_operands[1712], 1 };
+			case SpirvDecoration::FuncParamIOKindINTEL:
+				return { &s_operands[1713], 1 };
+			case SpirvDecoration::GlobalVariableOffsetINTEL:
+				return { &s_operands[1708], 1 };
+			case SpirvDecoration::CounterBuffer:
+				return { &s_operands[1714], 1 };
+			case SpirvDecoration::UserSemantic:
+				return { &s_operands[1715], 1 };
+			case SpirvDecoration::UserTypeGOOGLE:
+				return { &s_operands[1716], 1 };
+			case SpirvDecoration::FunctionRoundingModeINTEL:
+				return { &s_operands[1717], 2 };
+			case SpirvDecoration::FunctionDenormModeINTEL:
+				return { &s_operands[1719], 2 };
+			case SpirvDecoration::MemoryALTERA:
+				return { &s_operands[1721], 1 };
+			case SpirvDecoration::NumbanksALTERA:
+				return { &s_operands[1722], 1 };
+			case SpirvDecoration::BankwidthALTERA:
+				return { &s_operands[1723], 1 };
+			case SpirvDecoration::MaxPrivateCopiesALTERA:
+				return { &s_operands[1724], 1 };
+			case SpirvDecoration::MaxReplicatesALTERA:
+				return { &s_operands[1725], 1 };
+			case SpirvDecoration::MergeALTERA:
+				return { &s_operands[1726], 2 };
+			case SpirvDecoration::BankBitsALTERA:
+				return { &s_operands[1728], 1 };
+			case SpirvDecoration::ForcePow2DepthALTERA:
+				return { &s_operands[1729], 1 };
+			case SpirvDecoration::StridesizeALTERA:
+				return { &s_operands[1730], 1 };
+			case SpirvDecoration::WordsizeALTERA:
+				return { &s_operands[1731], 1 };
+			case SpirvDecoration::CacheSizeALTERA:
+				return { &s_operands[1732], 1 };
+			case SpirvDecoration::PrefetchALTERA:
+				return { &s_operands[1733], 1 };
+			case SpirvDecoration::MathOpDSPModeALTERA:
+				return { &s_operands[1734], 2 };
+			case SpirvDecoration::AliasScopeINTEL:
+				return { &s_operands[1736], 1 };
+			case SpirvDecoration::NoAliasINTEL:
+				return { &s_operands[1736], 1 };
+			case SpirvDecoration::InitiationIntervalALTERA:
+				return { &s_operands[1737], 1 };
+			case SpirvDecoration::MaxConcurrencyALTERA:
+				return { &s_operands[1738], 1 };
+			case SpirvDecoration::PipelineEnableALTERA:
+				return { &s_operands[1739], 1 };
+			case SpirvDecoration::BufferLocationALTERA:
+				return { &s_operands[1740], 1 };
+			case SpirvDecoration::IOPipeStorageALTERA:
+				return { &s_operands[1741], 1 };
+			case SpirvDecoration::FunctionFloatingPointModeINTEL:
+				return { &s_operands[1742], 2 };
+			case SpirvDecoration::FPMaxErrorDecorationINTEL:
+				return { &s_operands[1744], 1 };
+			case SpirvDecoration::LatencyControlLabelALTERA:
+				return { &s_operands[1745], 1 };
+			case SpirvDecoration::LatencyControlConstraintALTERA:
+				return { &s_operands[1746], 3 };
+			case SpirvDecoration::MMHostInterfaceAddressWidthALTERA:
+				return { &s_operands[1749], 1 };
+			case SpirvDecoration::MMHostInterfaceDataWidthALTERA:
+				return { &s_operands[1750], 1 };
+			case SpirvDecoration::MMHostInterfaceLatencyALTERA:
+				return { &s_operands[1751], 1 };
+			case SpirvDecoration::MMHostInterfaceReadWriteModeALTERA:
+				return { &s_operands[1752], 1 };
+			case SpirvDecoration::MMHostInterfaceMaxBurstALTERA:
+				return { &s_operands[1753], 1 };
+			case SpirvDecoration::MMHostInterfaceWaitRequestALTERA:
+				return { &s_operands[1754], 1 };
+			case SpirvDecoration::HostAccessINTEL:
+				return { &s_operands[1755], 2 };
+			case SpirvDecoration::InitModeALTERA:
+				return { &s_operands[1757], 1 };
+			case SpirvDecoration::ImplementInRegisterMapALTERA:
+				return { &s_operands[1758], 1 };
 			case SpirvDecoration::ConditionalINTEL:
 				return { &s_operands[258], 1 };
 			case SpirvDecoration::CacheControlLoadINTEL:
-				return { &s_operands[1693], 2 };
+				return { &s_operands[1759], 2 };
 			case SpirvDecoration::CacheControlStoreINTEL:
-				return { &s_operands[1695], 2 };
+				return { &s_operands[1761], 2 };
+			case SpirvDecoration::IntrinsicSAMSUNG:
+				return { &s_operands[1763], 1 };
 			default:
 				return { nullptr, 0 };
 		}
@@ -13710,85 +14167,85 @@ Condition 1, Operand 1, +
 		switch(kind)
 		{
 			case SpirvExecutionMode::Invocations:
-				return { &s_operands[1575], 1 };
+				return { &s_operands[1641], 1 };
 			case SpirvExecutionMode::LocalSize:
-				return { &s_operands[1576], 3 };
+				return { &s_operands[1642], 3 };
 			case SpirvExecutionMode::LocalSizeHint:
-				return { &s_operands[1576], 3 };
+				return { &s_operands[1642], 3 };
 			case SpirvExecutionMode::OutputVertices:
-				return { &s_operands[1579], 1 };
+				return { &s_operands[1645], 1 };
 			case SpirvExecutionMode::VecTypeHint:
-				return { &s_operands[1580], 1 };
+				return { &s_operands[1646], 1 };
 			case SpirvExecutionMode::SubgroupSize:
-				return { &s_operands[1581], 1 };
+				return { &s_operands[1647], 1 };
 			case SpirvExecutionMode::SubgroupsPerWorkgroup:
-				return { &s_operands[1582], 1 };
+				return { &s_operands[1648], 1 };
 			case SpirvExecutionMode::SubgroupsPerWorkgroupId:
-				return { &s_operands[1583], 1 };
+				return { &s_operands[1649], 1 };
 			case SpirvExecutionMode::LocalSizeId:
-				return { &s_operands[1584], 3 };
+				return { &s_operands[1650], 3 };
 			case SpirvExecutionMode::LocalSizeHintId:
-				return { &s_operands[1587], 3 };
+				return { &s_operands[1653], 3 };
 			case SpirvExecutionMode::DenormPreserve:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::DenormFlushToZero:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::SignedZeroInfNanPreserve:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::RoundingModeRTE:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::RoundingModeRTZ:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::TileShadingRateQCOM:
-				return { &s_operands[1591], 3 };
+				return { &s_operands[1657], 3 };
 			case SpirvExecutionMode::IsApiEntryAMDX:
-				return { &s_operands[1594], 1 };
+				return { &s_operands[1660], 1 };
 			case SpirvExecutionMode::MaxNodeRecursionAMDX:
-				return { &s_operands[1595], 1 };
+				return { &s_operands[1661], 1 };
 			case SpirvExecutionMode::StaticNumWorkgroupsAMDX:
-				return { &s_operands[1584], 3 };
+				return { &s_operands[1650], 3 };
 			case SpirvExecutionMode::ShaderIndexAMDX:
-				return { &s_operands[1596], 1 };
+				return { &s_operands[1662], 1 };
 			case SpirvExecutionMode::MaxNumWorkgroupsAMDX:
-				return { &s_operands[1584], 3 };
+				return { &s_operands[1650], 3 };
 			case SpirvExecutionMode::SharesInputWithAMDX:
-				return { &s_operands[1597], 2 };
+				return { &s_operands[1663], 2 };
 			case SpirvExecutionMode::OutputPrimitivesEXT:
-				return { &s_operands[1599], 1 };
+				return { &s_operands[1665], 1 };
 			case SpirvExecutionMode::SharedLocalMemorySizeINTEL:
 				return { &s_operands[323], 1 };
 			case SpirvExecutionMode::RoundingModeRTPINTEL:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::RoundingModeRTNINTEL:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::FloatingPointModeALTINTEL:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::FloatingPointModeIEEEINTEL:
-				return { &s_operands[1590], 1 };
+				return { &s_operands[1656], 1 };
 			case SpirvExecutionMode::MaxWorkgroupSizeINTEL:
-				return { &s_operands[1600], 3 };
+				return { &s_operands[1666], 3 };
 			case SpirvExecutionMode::MaxWorkDimINTEL:
-				return { &s_operands[1603], 1 };
+				return { &s_operands[1669], 1 };
 			case SpirvExecutionMode::NumSIMDWorkitemsINTEL:
-				return { &s_operands[1604], 1 };
+				return { &s_operands[1670], 1 };
 			case SpirvExecutionMode::SchedulerTargetFmaxMhzINTEL:
-				return { &s_operands[1605], 1 };
+				return { &s_operands[1671], 1 };
 			case SpirvExecutionMode::FPFastMathDefault:
-				return { &s_operands[1606], 2 };
+				return { &s_operands[1672], 2 };
 			case SpirvExecutionMode::OpacityMicromapIdKHR:
-				return { &s_operands[1608], 1 };
+				return { &s_operands[1674], 1 };
 			case SpirvExecutionMode::StreamingInterfaceINTEL:
-				return { &s_operands[1609], 1 };
+				return { &s_operands[1675], 1 };
 			case SpirvExecutionMode::RegisterMapInterfaceINTEL:
-				return { &s_operands[1610], 1 };
+				return { &s_operands[1676], 1 };
 			case SpirvExecutionMode::NamedBarrierCountINTEL:
-				return { &s_operands[1611], 1 };
+				return { &s_operands[1677], 1 };
 			case SpirvExecutionMode::MaximumRegistersINTEL:
-				return { &s_operands[1612], 1 };
+				return { &s_operands[1678], 1 };
 			case SpirvExecutionMode::MaximumRegistersIdINTEL:
-				return { &s_operands[1613], 1 };
+				return { &s_operands[1679], 1 };
 			case SpirvExecutionMode::NamedMaximumRegistersINTEL:
-				return { &s_operands[1614], 1 };
+				return { &s_operands[1680], 1 };
 			default:
 				return { nullptr, 0 };
 		}
@@ -13820,6 +14277,11 @@ Condition 1, Operand 1, +
 	}
 	
 	std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands([[maybe_unused]] SpirvFunctionParameterAttribute kind)
+	{
+		return { nullptr, 0 };
+	}
+	
+	std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands([[maybe_unused]] SpirvGatherModes kind)
 	{
 		return { nullptr, 0 };
 	}
@@ -13974,6 +14436,19 @@ Condition 1, Operand 1, +
 		return "<unhandled value>";
 	}
 
+	std::string_view ToString(SpirvAccessShape value)
+	{
+		switch (value)
+		{
+			case SpirvAccessShape::AccessShape2x1QCOM: return R"(AccessShape2x1QCOM)";
+			case SpirvAccessShape::AccessShape3x1QCOM: return R"(AccessShape3x1QCOM)";
+			case SpirvAccessShape::AccessShape4x1QCOM: return R"(AccessShape4x1QCOM)";
+			case SpirvAccessShape::AccessShape2x2QCOM: return R"(AccessShape2x2QCOM)";
+		}
+
+		return "<unhandled value>";
+	}
+
 	std::string_view ToString(SpirvAddressingModel value)
 	{
 		switch (value)
@@ -14064,6 +14539,7 @@ Condition 1, Operand 1, +
 			case SpirvBuiltIn::ShaderIndexAMDX: return R"(ShaderIndexAMDX)";
 			case SpirvBuiltIn::SamplerHeapEXT: return R"(SamplerHeapEXT)";
 			case SpirvBuiltIn::ResourceHeapEXT: return R"(ResourceHeapEXT)";
+			case SpirvBuiltIn::HitInstanceLevelAMDX: return R"(HitInstanceLevelAMDX)";
 			case SpirvBuiltIn::ViewportMaskNV: return R"(ViewportMaskNV)";
 			case SpirvBuiltIn::SecondaryPositionNV: return R"(SecondaryPositionNV)";
 			case SpirvBuiltIn::SecondaryViewportMaskNV: return R"(SecondaryViewportMaskNV)";
@@ -14119,6 +14595,7 @@ Condition 1, Operand 1, +
 			case SpirvBuiltIn::HitLSSRadiiNV: return R"(HitLSSRadiiNV)";
 			case SpirvBuiltIn::ClusterIDNV: return R"(ClusterIDNV)";
 			case SpirvBuiltIn::CullMaskKHR: return R"(CullMaskKHR)";
+			case SpirvBuiltIn::DeviceBarrierExecutionValidINTEL: return R"(DeviceBarrierExecutionValidINTEL)";
 		}
 
 		return "<unhandled value>";
@@ -14209,6 +14686,11 @@ Condition 1, Operand 1, +
 			case SpirvCapability::CooperativeMatrixLayoutsARM: return R"(CooperativeMatrixLayoutsARM)";
 			case SpirvCapability::Float8EXT: return R"(Float8EXT)";
 			case SpirvCapability::Float8CooperativeMatrixEXT: return R"(Float8CooperativeMatrixEXT)";
+			case SpirvCapability::Float6EXT: return R"(Float6EXT)";
+			case SpirvCapability::Float4EXT: return R"(Float4EXT)";
+			case SpirvCapability::Float8UnsignedE8M0EXT: return R"(Float8UnsignedE8M0EXT)";
+			case SpirvCapability::MXInt8EXT: return R"(MXInt8EXT)";
+			case SpirvCapability::BitcastExtractEXT: return R"(BitcastExtractEXT)";
 			case SpirvCapability::FragmentShadingRateKHR: return R"(FragmentShadingRateKHR)";
 			case SpirvCapability::SubgroupBallotKHR: return R"(SubgroupBallotKHR)";
 			case SpirvCapability::DrawParameters: return R"(DrawParameters)";
@@ -14245,6 +14727,12 @@ Condition 1, Operand 1, +
 			case SpirvCapability::TileShadingQCOM: return R"(TileShadingQCOM)";
 			case SpirvCapability::CooperativeMatrixConversionQCOM: return R"(CooperativeMatrixConversionQCOM)";
 			case SpirvCapability::TextureBlockMatch2QCOM: return R"(TextureBlockMatch2QCOM)";
+			case SpirvCapability::BFloat16MulAddQCOM: return R"(BFloat16MulAddQCOM)";
+			case SpirvCapability::SubgroupSizeQCOM: return R"(SubgroupSizeQCOM)";
+			case SpirvCapability::VectorImageOperationsQCOM: return R"(VectorImageOperationsQCOM)";
+			case SpirvCapability::MultipleWaitQueuesQCOM: return R"(MultipleWaitQueuesQCOM)";
+			case SpirvCapability::ImageGatherLinearQCOM: return R"(ImageGatherLinearQCOM)";
+			case SpirvCapability::ImageGatherExtendedModesQCOM: return R"(ImageGatherExtendedModesQCOM)";
 			case SpirvCapability::Float16ImageAMD: return R"(Float16ImageAMD)";
 			case SpirvCapability::ImageGatherBiasLodAMD: return R"(ImageGatherBiasLodAMD)";
 			case SpirvCapability::FragmentMaskAMD: return R"(FragmentMaskAMD)";
@@ -14264,6 +14752,8 @@ Condition 1, Operand 1, +
 			case SpirvCapability::ConstantDataKHR: return R"(ConstantDataKHR)";
 			case SpirvCapability::PoisonFreezeKHR: return R"(PoisonFreezeKHR)";
 			case SpirvCapability::WeakLinkageAMD: return R"(WeakLinkageAMD)";
+			case SpirvCapability::RayTracingMultiLevelAccelerationStructureAMDX: return R"(RayTracingMultiLevelAccelerationStructureAMDX)";
+			case SpirvCapability::RayQueryMultiLevelAccelerationStructureAMDX: return R"(RayQueryMultiLevelAccelerationStructureAMDX)";
 			case SpirvCapability::SampleMaskOverrideCoverageNV: return R"(SampleMaskOverrideCoverageNV)";
 			case SpirvCapability::GeometryShaderPassthroughNV: return R"(GeometryShaderPassthroughNV)";
 			case SpirvCapability::ShaderViewportIndexLayerEXT: return R"(ShaderViewportIndexLayerEXT)";
@@ -14319,14 +14809,20 @@ Condition 1, Operand 1, +
 			case SpirvCapability::PushConstantBanksNV: return R"(PushConstantBanksNV)";
 			case SpirvCapability::LongVectorEXT: return R"(LongVectorEXT)";
 			case SpirvCapability::Shader64BitIndexingEXT: return R"(Shader64BitIndexingEXT)";
-			case SpirvCapability::CooperativeMatrixReductionsNV: return R"(CooperativeMatrixReductionsNV)";
+			case SpirvCapability::CooperativeMatrixConversionsEXT: return R"(CooperativeMatrixConversionsEXT)";
+			case SpirvCapability::CooperativeMatrixReductionsEXT: return R"(CooperativeMatrixReductionsEXT)";
 			case SpirvCapability::CooperativeMatrixConversionsNV: return R"(CooperativeMatrixConversionsNV)";
-			case SpirvCapability::CooperativeMatrixPerElementOperationsNV: return R"(CooperativeMatrixPerElementOperationsNV)";
+			case SpirvCapability::CooperativeMatrixPerElementOperationsEXT: return R"(CooperativeMatrixPerElementOperationsEXT)";
 			case SpirvCapability::CooperativeMatrixTensorAddressingNV: return R"(CooperativeMatrixTensorAddressingNV)";
 			case SpirvCapability::CooperativeMatrixBlockLoadsNV: return R"(CooperativeMatrixBlockLoadsNV)";
 			case SpirvCapability::CooperativeVectorTrainingNV: return R"(CooperativeVectorTrainingNV)";
 			case SpirvCapability::RayTracingClusterAccelerationStructureNV: return R"(RayTracingClusterAccelerationStructureNV)";
+			case SpirvCapability::CooperativeMatrixGetCoordinateEXT: return R"(CooperativeMatrixGetCoordinateEXT)";
 			case SpirvCapability::TensorAddressingNV: return R"(TensorAddressingNV)";
+			case SpirvCapability::CooperativeMatrixDecodeVectorNV: return R"(CooperativeMatrixDecodeVectorNV)";
+			case SpirvCapability::ShaderEarlyAndLateFragmentTestsEXT: return R"(ShaderEarlyAndLateFragmentTestsEXT)";
+			case SpirvCapability::CooperativeVectorEXT: return R"(CooperativeVectorEXT)";
+			case SpirvCapability::CooperativeVectorTrainingEXT: return R"(CooperativeVectorTrainingEXT)";
 			case SpirvCapability::SubgroupShuffleINTEL: return R"(SubgroupShuffleINTEL)";
 			case SpirvCapability::SubgroupBufferBlockIOINTEL: return R"(SubgroupBufferBlockIOINTEL)";
 			case SpirvCapability::SubgroupImageBlockIOINTEL: return R"(SubgroupImageBlockIOINTEL)";
@@ -14388,7 +14884,7 @@ Condition 1, Operand 1, +
 			case SpirvCapability::AtomicFloat16AddEXT: return R"(AtomicFloat16AddEXT)";
 			case SpirvCapability::DebugInfoModuleINTEL: return R"(DebugInfoModuleINTEL)";
 			case SpirvCapability::BFloat16ConversionINTEL: return R"(BFloat16ConversionINTEL)";
-			case SpirvCapability::SplitBarrierINTEL: return R"(SplitBarrierINTEL)";
+			case SpirvCapability::SplitBarrierEXT: return R"(SplitBarrierEXT)";
 			case SpirvCapability::ArithmeticFenceEXT: return R"(ArithmeticFenceEXT)";
 			case SpirvCapability::FPGAClusterAttributesV2ALTERA: return R"(FPGAClusterAttributesV2ALTERA)";
 			case SpirvCapability::FPGAKernelAttributesv2INTEL: return R"(FPGAKernelAttributesv2INTEL)";
@@ -14396,9 +14892,16 @@ Condition 1, Operand 1, +
 			case SpirvCapability::FPMaxErrorINTEL: return R"(FPMaxErrorINTEL)";
 			case SpirvCapability::FPGALatencyControlALTERA: return R"(FPGALatencyControlALTERA)";
 			case SpirvCapability::FPGAArgumentInterfacesALTERA: return R"(FPGAArgumentInterfacesALTERA)";
+			case SpirvCapability::DeviceBarrierINTEL: return R"(DeviceBarrierINTEL)";
 			case SpirvCapability::GlobalVariableHostAccessINTEL: return R"(GlobalVariableHostAccessINTEL)";
 			case SpirvCapability::GlobalVariableFPGADecorationsALTERA: return R"(GlobalVariableFPGADecorationsALTERA)";
+			case SpirvCapability::SubgroupBitcastShuffleINTEL: return R"(SubgroupBitcastShuffleINTEL)";
+			case SpirvCapability::Float8MatrixMultiplyAccumulateINTEL: return R"(Float8MatrixMultiplyAccumulateINTEL)";
+			case SpirvCapability::Float4MatrixMultiplyAccumulateINTEL: return R"(Float4MatrixMultiplyAccumulateINTEL)";
+			case SpirvCapability::FloatConversionsFToFINTEL: return R"(FloatConversionsFToFINTEL)";
+			case SpirvCapability::FloatConversionsFToSINTEL: return R"(FloatConversionsFToSINTEL)";
 			case SpirvCapability::SubgroupBufferPrefetchINTEL: return R"(SubgroupBufferPrefetchINTEL)";
+			case SpirvCapability::BFloat16ArithmeticEXT: return R"(BFloat16ArithmeticEXT)";
 			case SpirvCapability::Subgroup2DBlockIOINTEL: return R"(Subgroup2DBlockIOINTEL)";
 			case SpirvCapability::Subgroup2DBlockTransformINTEL: return R"(Subgroup2DBlockTransformINTEL)";
 			case SpirvCapability::Subgroup2DBlockTransposeINTEL: return R"(Subgroup2DBlockTransposeINTEL)";
@@ -14407,8 +14910,14 @@ Condition 1, Operand 1, +
 			case SpirvCapability::UntypedVariableLengthArrayINTEL: return R"(UntypedVariableLengthArrayINTEL)";
 			case SpirvCapability::SpecConditionalINTEL: return R"(SpecConditionalINTEL)";
 			case SpirvCapability::FunctionVariantsINTEL: return R"(FunctionVariantsINTEL)";
+			case SpirvCapability::AtomicBFloat16AddINTEL: return R"(AtomicBFloat16AddINTEL)";
+			case SpirvCapability::AtomicBFloat16MinMaxINTEL: return R"(AtomicBFloat16MinMaxINTEL)";
 			case SpirvCapability::PredicatedIOINTEL: return R"(PredicatedIOINTEL)";
+			case SpirvCapability::AtomicInt16CompareExchangeINTEL: return R"(AtomicInt16CompareExchangeINTEL)";
+			case SpirvCapability::Int16AtomicsINTEL: return R"(Int16AtomicsINTEL)";
+			case SpirvCapability::AtomicBFloat16LoadStoreINTEL: return R"(AtomicBFloat16LoadStoreINTEL)";
 			case SpirvCapability::RoundedDivideSqrtINTEL: return R"(RoundedDivideSqrtINTEL)";
+			case SpirvCapability::PauseINTEL: return R"(PauseINTEL)";
 			case SpirvCapability::GroupUniformArithmeticKHR: return R"(GroupUniformArithmeticKHR)";
 			case SpirvCapability::TensorFloat32RoundingINTEL: return R"(TensorFloat32RoundingINTEL)";
 			case SpirvCapability::MaskedGatherScatterINTEL: return R"(MaskedGatherScatterINTEL)";
@@ -14419,6 +14928,7 @@ Condition 1, Operand 1, +
 			case SpirvCapability::DotProductFloat16AccFloat16VALVE: return R"(DotProductFloat16AccFloat16VALVE)";
 			case SpirvCapability::DotProductBFloat16AccVALVE: return R"(DotProductBFloat16AccVALVE)";
 			case SpirvCapability::DotProductFloat8AccFloat32VALVE: return R"(DotProductFloat8AccFloat32VALVE)";
+			case SpirvCapability::IntrinsicSAMSUNG: return R"(IntrinsicSAMSUNG)";
 		}
 
 		return "<unhandled value>";
@@ -14428,21 +14938,21 @@ Condition 1, Operand 1, +
 	{
 		switch (value)
 		{
-			case SpirvComponentType::Float16NV: return R"(Float16NV)";
-			case SpirvComponentType::Float32NV: return R"(Float32NV)";
-			case SpirvComponentType::Float64NV: return R"(Float64NV)";
-			case SpirvComponentType::SignedInt8NV: return R"(SignedInt8NV)";
-			case SpirvComponentType::SignedInt16NV: return R"(SignedInt16NV)";
-			case SpirvComponentType::SignedInt32NV: return R"(SignedInt32NV)";
-			case SpirvComponentType::SignedInt64NV: return R"(SignedInt64NV)";
-			case SpirvComponentType::UnsignedInt8NV: return R"(UnsignedInt8NV)";
-			case SpirvComponentType::UnsignedInt16NV: return R"(UnsignedInt16NV)";
-			case SpirvComponentType::UnsignedInt32NV: return R"(UnsignedInt32NV)";
-			case SpirvComponentType::UnsignedInt64NV: return R"(UnsignedInt64NV)";
-			case SpirvComponentType::SignedInt8PackedNV: return R"(SignedInt8PackedNV)";
-			case SpirvComponentType::UnsignedInt8PackedNV: return R"(UnsignedInt8PackedNV)";
-			case SpirvComponentType::FloatE4M3NV: return R"(FloatE4M3NV)";
-			case SpirvComponentType::FloatE5M2NV: return R"(FloatE5M2NV)";
+			case SpirvComponentType::Float16EXT: return R"(Float16EXT)";
+			case SpirvComponentType::Float32EXT: return R"(Float32EXT)";
+			case SpirvComponentType::Float64EXT: return R"(Float64EXT)";
+			case SpirvComponentType::SignedInt8EXT: return R"(SignedInt8EXT)";
+			case SpirvComponentType::SignedInt16EXT: return R"(SignedInt16EXT)";
+			case SpirvComponentType::SignedInt32EXT: return R"(SignedInt32EXT)";
+			case SpirvComponentType::SignedInt64EXT: return R"(SignedInt64EXT)";
+			case SpirvComponentType::UnsignedInt8EXT: return R"(UnsignedInt8EXT)";
+			case SpirvComponentType::UnsignedInt16EXT: return R"(UnsignedInt16EXT)";
+			case SpirvComponentType::UnsignedInt32EXT: return R"(UnsignedInt32EXT)";
+			case SpirvComponentType::UnsignedInt64EXT: return R"(UnsignedInt64EXT)";
+			case SpirvComponentType::SignedInt8PackedEXT: return R"(SignedInt8PackedEXT)";
+			case SpirvComponentType::UnsignedInt8PackedEXT: return R"(UnsignedInt8PackedEXT)";
+			case SpirvComponentType::FloatE4M3EXT: return R"(FloatE4M3EXT)";
+			case SpirvComponentType::FloatE5M2EXT: return R"(FloatE5M2EXT)";
 		}
 
 		return "<unhandled value>";
@@ -14477,10 +14987,10 @@ Condition 1, Operand 1, +
 	{
 		switch (value)
 		{
-			case SpirvCooperativeVectorMatrixLayout::RowMajorNV: return R"(RowMajorNV)";
-			case SpirvCooperativeVectorMatrixLayout::ColumnMajorNV: return R"(ColumnMajorNV)";
-			case SpirvCooperativeVectorMatrixLayout::InferencingOptimalNV: return R"(InferencingOptimalNV)";
-			case SpirvCooperativeVectorMatrixLayout::TrainingOptimalNV: return R"(TrainingOptimalNV)";
+			case SpirvCooperativeVectorMatrixLayout::RowMajorEXT: return R"(RowMajorEXT)";
+			case SpirvCooperativeVectorMatrixLayout::ColumnMajorEXT: return R"(ColumnMajorEXT)";
+			case SpirvCooperativeVectorMatrixLayout::InferencingOptimalEXT: return R"(InferencingOptimalEXT)";
+			case SpirvCooperativeVectorMatrixLayout::TrainingOptimalEXT: return R"(TrainingOptimalEXT)";
 		}
 
 		return "<unhandled value>";
@@ -14574,6 +15084,7 @@ Condition 1, Operand 1, +
 			case SpirvDecoration::BindlessImageNV: return R"(BindlessImageNV)";
 			case SpirvDecoration::BoundSamplerNV: return R"(BoundSamplerNV)";
 			case SpirvDecoration::BoundImageNV: return R"(BoundImageNV)";
+			case SpirvDecoration::CooperativeMatrixTransposeEXT: return R"(CooperativeMatrixTransposeEXT)";
 			case SpirvDecoration::SIMTCallINTEL: return R"(SIMTCallINTEL)";
 			case SpirvDecoration::ReferencedIndirectlyINTEL: return R"(ReferencedIndirectlyINTEL)";
 			case SpirvDecoration::ClobberINTEL: return R"(ClobberINTEL)";
@@ -14640,6 +15151,7 @@ Condition 1, Operand 1, +
 			case SpirvDecoration::ConditionalINTEL: return R"(ConditionalINTEL)";
 			case SpirvDecoration::CacheControlLoadINTEL: return R"(CacheControlLoadINTEL)";
 			case SpirvDecoration::CacheControlStoreINTEL: return R"(CacheControlStoreINTEL)";
+			case SpirvDecoration::IntrinsicSAMSUNG: return R"(IntrinsicSAMSUNG)";
 		}
 
 		return "<unhandled value>";
@@ -14716,6 +15228,8 @@ Condition 1, Operand 1, +
 			case SpirvExecutionMode::RoundingModeRTZ: return R"(RoundingModeRTZ)";
 			case SpirvExecutionMode::NonCoherentTileAttachmentReadQCOM: return R"(NonCoherentTileAttachmentReadQCOM)";
 			case SpirvExecutionMode::TileShadingRateQCOM: return R"(TileShadingRateQCOM)";
+			case SpirvExecutionMode::SubgroupSizeHalfQCOM: return R"(SubgroupSizeHalfQCOM)";
+			case SpirvExecutionMode::SubgroupSizeFullQCOM: return R"(SubgroupSizeFullQCOM)";
 			case SpirvExecutionMode::EarlyAndLateFragmentTestsAMD: return R"(EarlyAndLateFragmentTestsAMD)";
 			case SpirvExecutionMode::StencilRefReplacingEXT: return R"(StencilRefReplacingEXT)";
 			case SpirvExecutionMode::CoalescingAMDX: return R"(CoalescingAMDX)";
@@ -14746,6 +15260,7 @@ Condition 1, Operand 1, +
 			case SpirvExecutionMode::ShadingRateInterlockOrderedEXT: return R"(ShadingRateInterlockOrderedEXT)";
 			case SpirvExecutionMode::ShadingRateInterlockUnorderedEXT: return R"(ShadingRateInterlockUnorderedEXT)";
 			case SpirvExecutionMode::Shader64BitIndexingEXT: return R"(Shader64BitIndexingEXT)";
+			case SpirvExecutionMode::EarlyAndLateFragmentTestsEXT: return R"(EarlyAndLateFragmentTestsEXT)";
 			case SpirvExecutionMode::SharedLocalMemorySizeINTEL: return R"(SharedLocalMemorySizeINTEL)";
 			case SpirvExecutionMode::RoundingModeRTPINTEL: return R"(RoundingModeRTPINTEL)";
 			case SpirvExecutionMode::RoundingModeRTNINTEL: return R"(RoundingModeRTNINTEL)";
@@ -14814,6 +15329,11 @@ Condition 1, Operand 1, +
 			case SpirvFPEncoding::BFloat16KHR: return R"(BFloat16KHR)";
 			case SpirvFPEncoding::Float8E4M3EXT: return R"(Float8E4M3EXT)";
 			case SpirvFPEncoding::Float8E5M2EXT: return R"(Float8E5M2EXT)";
+			case SpirvFPEncoding::Float6E2M3EXT: return R"(Float6E2M3EXT)";
+			case SpirvFPEncoding::Float6E3M2EXT: return R"(Float6E3M2EXT)";
+			case SpirvFPEncoding::Float4E2M1EXT: return R"(Float4E2M1EXT)";
+			case SpirvFPEncoding::Float8UnsignedE8M0EXT: return R"(Float8UnsignedE8M0EXT)";
+			case SpirvFPEncoding::MXInt8EXT: return R"(MXInt8EXT)";
 		}
 
 		return "<unhandled value>";
@@ -14856,6 +15376,19 @@ Condition 1, Operand 1, +
 			case SpirvFunctionParameterAttribute::NoWrite: return R"(NoWrite)";
 			case SpirvFunctionParameterAttribute::NoReadWrite: return R"(NoReadWrite)";
 			case SpirvFunctionParameterAttribute::RuntimeAlignedALTERA: return R"(RuntimeAlignedALTERA)";
+		}
+
+		return "<unhandled value>";
+	}
+
+	std::string_view ToString(SpirvGatherModes value)
+	{
+		switch (value)
+		{
+			case SpirvGatherModes::Gather4x1QCOM: return R"(Gather4x1QCOM)";
+			case SpirvGatherModes::GatherDQCOM: return R"(GatherDQCOM)";
+			case SpirvGatherModes::GatherH2QCOM: return R"(GatherH2QCOM)";
+			case SpirvGatherModes::GatherV2QCOM: return R"(GatherV2QCOM)";
 		}
 
 		return "<unhandled value>";
@@ -15000,6 +15533,33 @@ Condition 1, Operand 1, +
 			case SpirvImageFormat::R8ui: return R"(R8ui)";
 			case SpirvImageFormat::R64ui: return R"(R64ui)";
 			case SpirvImageFormat::R64i: return R"(R64i)";
+			case SpirvImageFormat::NV12QCOM: return R"(NV12QCOM)";
+			case SpirvImageFormat::NV12YQCOM: return R"(NV12YQCOM)";
+			case SpirvImageFormat::NV12UVQCOM: return R"(NV12UVQCOM)";
+			case SpirvImageFormat::P010QCOM: return R"(P010QCOM)";
+			case SpirvImageFormat::P010YQCOM: return R"(P010YQCOM)";
+			case SpirvImageFormat::P010UVQCOM: return R"(P010UVQCOM)";
+			case SpirvImageFormat::TP10QCOM: return R"(TP10QCOM)";
+			case SpirvImageFormat::TP10YQCOM: return R"(TP10YQCOM)";
+			case SpirvImageFormat::TP10UVQCOM: return R"(TP10UVQCOM)";
+			case SpirvImageFormat::UNORM_MIPI10QCOM: return R"(UNORM_MIPI10QCOM)";
+			case SpirvImageFormat::UNORM_MIPI12QCOM: return R"(UNORM_MIPI12QCOM)";
+			case SpirvImageFormat::UNSIGNED_MIPI10QCOM: return R"(UNSIGNED_MIPI10QCOM)";
+			case SpirvImageFormat::UNSIGNED_MIPI12QCOM: return R"(UNSIGNED_MIPI12QCOM)";
+			case SpirvImageFormat::CompressedRGBAQCOM: return R"(CompressedRGBAQCOM)";
+			case SpirvImageFormat::CompressedRGBxQCOM: return R"(CompressedRGBxQCOM)";
+			case SpirvImageFormat::CompressedNV12QCOM: return R"(CompressedNV12QCOM)";
+			case SpirvImageFormat::CompressedNV12YQCOM: return R"(CompressedNV12YQCOM)";
+			case SpirvImageFormat::CompressedNV12UVQCOM: return R"(CompressedNV12UVQCOM)";
+			case SpirvImageFormat::CompressedP010QCOM: return R"(CompressedP010QCOM)";
+			case SpirvImageFormat::CompressedP010YQCOM: return R"(CompressedP010YQCOM)";
+			case SpirvImageFormat::CompressedP010UVQCOM: return R"(CompressedP010UVQCOM)";
+			case SpirvImageFormat::CompressedTP10QCOM: return R"(CompressedTP10QCOM)";
+			case SpirvImageFormat::CompressedTP10YQCOM: return R"(CompressedTP10YQCOM)";
+			case SpirvImageFormat::CompressedTP10UVQCOM: return R"(CompressedTP10UVQCOM)";
+			case SpirvImageFormat::CompressedNV124RQCOM: return R"(CompressedNV124RQCOM)";
+			case SpirvImageFormat::CompressedNV124RYQCOM: return R"(CompressedNV124RYQCOM)";
+			case SpirvImageFormat::CompressedNV124RUVQCOM: return R"(CompressedNV124RUVQCOM)";
 		}
 
 		return "<unhandled value>";
@@ -15211,6 +15771,8 @@ Condition 1, Operand 1, +
 			case SpirvSourceLanguage::Slang: return R"(Slang)";
 			case SpirvSourceLanguage::Zig: return R"(Zig)";
 			case SpirvSourceLanguage::Rust: return R"(Rust)";
+			case SpirvSourceLanguage::Pred: return R"(Pred)";
+			case SpirvSourceLanguage::ApilaJai: return R"(ApilaJai)";
 		}
 
 		return "<unhandled value>";

@@ -24,7 +24,7 @@ namespace nzsl
 	constexpr std::uint32_t SpirvMagicNumber = 0x07230203;
 	constexpr std::uint32_t SpirvMajorVersion = 1;
 	constexpr std::uint32_t SpirvMinorVersion = 6;
-	constexpr std::uint32_t SpirvRevision = 7;
+	constexpr std::uint32_t SpirvRevision = 9;
 	constexpr std::uint32_t SpirvVersion = MakeSpirvVersion(SpirvMajorVersion, SpirvMinorVersion);
 
 	enum class SpirvOp
@@ -387,6 +387,7 @@ namespace nzsl
 		OpGraphSetOutputARM = 4185,
 		OpGraphEndARM = 4186,
 		OpTypeGraphARM = 4190,
+		OpBitcastExtractEXT = 4195,
 		OpTerminateInvocation = 4416,
 		OpTypeUntypedPointerKHR = 4417,
 		OpUntypedVariableKHR = 4418,
@@ -441,9 +442,13 @@ namespace nzsl
 		OpImageBlockMatchWindowSADQCOM = 4501,
 		OpImageBlockMatchGatherSSDQCOM = 4502,
 		OpImageBlockMatchGatherSADQCOM = 4503,
+		OpBFloat16MulAddQCOM = 4505,
+		OpImageVectorReadQCOM = 4537,
+		OpImageVectorWriteQCOM = 4538,
 		OpCompositeConstructCoopMatQCOM = 4540,
 		OpCompositeExtractCoopMatQCOM = 4541,
 		OpExtractSubArrayQCOM = 4542,
+		OpImageGatherQCOM = 4545,
 		OpGroupIAddNonUniformAMD = 5000,
 		OpGroupFAddNonUniformAMD = 5001,
 		OpGroupFMinNonUniformAMD = 5002,
@@ -475,6 +480,15 @@ namespace nzsl
 		OpSpecConstantDataKHR = 5148,
 		OpPoisonKHR = 5158,
 		OpFreezeKHR = 5159,
+		OpGetInstanceCustomIndexAtLevelAMDX = 5193,
+		OpGetInstanceIdAtLevelAMDX = 5194,
+		OpGetObjectToWorldAtLevelAMDX = 5195,
+		OpGetWorldToObjectAtLevelAMDX = 5196,
+		OpRayQueryGetIntersectionInstanceLevelAMDX = 5197,
+		OpRayQueryGetIntersectionInstanceCustomIndexAtLevelAMDX = 5198,
+		OpRayQueryGetIntersectionInstanceIdAtLevelAMDX = 5199,
+		OpRayQueryGetIntersectionObjectToWorldAtLevelAMDX = 5200,
+		OpRayQueryGetIntersectionWorldToObjectAtLevelAMDX = 5201,
 		OpHitObjectRecordHitMotionNV = 5249,
 		OpHitObjectRecordHitWithIndexMotionNV = 5250,
 		OpHitObjectRecordMissMotionNV = 5251,
@@ -514,7 +528,7 @@ namespace nzsl
 		OpCooperativeVectorOuterProductAccumulateNV = 5290,
 		OpCooperativeVectorReduceSumAccumulateNV = 5291,
 		OpCooperativeVectorMatrixMulAddNV = 5292,
-		OpCooperativeMatrixConvertNV = 5293,
+		OpCooperativeMatrixConvertUseEXT = 5293,
 		OpEmitMeshTasksEXT = 5294,
 		OpSetMeshOutputsEXT = 5295,
 		OpGroupNonUniformPartitionEXT = 5296,
@@ -575,12 +589,13 @@ namespace nzsl
 		OpCooperativeMatrixStoreNV = 5360,
 		OpCooperativeMatrixMulAddNV = 5361,
 		OpCooperativeMatrixLengthNV = 5362,
+		OpCooperativeMatrixGetCoordinateEXT = 5363,
 		OpBeginInvocationInterlockEXT = 5364,
 		OpEndInvocationInterlockEXT = 5365,
-		OpCooperativeMatrixReduceNV = 5366,
+		OpCooperativeMatrixReduceEXT = 5366,
 		OpCooperativeMatrixLoadTensorNV = 5367,
 		OpCooperativeMatrixStoreTensorNV = 5368,
-		OpCooperativeMatrixPerElementOpNV = 5369,
+		OpCooperativeMatrixPerElementOpEXT = 5369,
 		OpTypeTensorLayoutNV = 5370,
 		OpTypeTensorViewNV = 5371,
 		OpCreateTensorLayoutNV = 5372,
@@ -595,6 +610,7 @@ namespace nzsl
 		OpIsHelperInvocationEXT = 5381,
 		OpTensorViewSetClipNV = 5382,
 		OpTensorLayoutSetBlockSizeNV = 5384,
+		OpTypeCooperativeVectorMatrixEXT = 5387,
 		OpCooperativeMatrixTransposeNV = 5390,
 		OpConvertUToImageNV = 5391,
 		OpConvertUToSamplerNV = 5392,
@@ -617,6 +633,11 @@ namespace nzsl
 		OpHitObjectIsLSSHitNV = 5437,
 		OpRayQueryIsSphereHitNV = 5438,
 		OpRayQueryIsLSSHitNV = 5439,
+		OpCooperativeVectorMatrixLoadEXT = 5450,
+		OpCooperativeVectorMatrixMulEXT = 5451,
+		OpCooperativeVectorMatrixMulAddEXT = 5452,
+		OpCooperativeVectorOuterProductEXT = 5453,
+		OpCooperativeVectorMatrixAccumulateEXT = 5454,
 		OpSubgroupShuffleINTEL = 5571,
 		OpSubgroupShuffleDownINTEL = 5572,
 		OpSubgroupShuffleUpINTEL = 5573,
@@ -859,14 +880,17 @@ namespace nzsl
 		OpCompositeConstructContinuedINTEL = 6096,
 		OpConvertFToBF16INTEL = 6116,
 		OpConvertBF16ToFINTEL = 6117,
-		OpControlBarrierArriveINTEL = 6142,
-		OpControlBarrierWaitINTEL = 6143,
+		OpControlBarrierArriveEXT = 6142,
+		OpControlBarrierWaitEXT = 6143,
 		OpArithmeticFenceEXT = 6145,
 		OpTaskSequenceCreateALTERA = 6163,
 		OpTaskSequenceAsyncALTERA = 6164,
 		OpTaskSequenceGetALTERA = 6165,
 		OpTaskSequenceReleaseALTERA = 6166,
 		OpTypeTaskSequenceALTERA = 6199,
+		OpSubgroupBitcastShuffleINTEL = 6208,
+		OpStochasticRoundFToFINTEL = 6217,
+		OpClampStochasticRoundFToSINTEL = 6219,
 		OpSubgroupBlockPrefetchINTEL = 6221,
 		OpSubgroup2DBlockLoadINTEL = 6231,
 		OpSubgroup2DBlockLoadTransformINTEL = 6232,
@@ -885,6 +909,7 @@ namespace nzsl
 		OpConditionalCopyObjectINTEL = 6254,
 		OpPredicatedLoadINTEL = 6258,
 		OpPredicatedStoreINTEL = 6259,
+		OpPauseINTEL = 6267,
 		OpGroupIMulKHR = 6401,
 		OpGroupFMulKHR = 6402,
 		OpGroupBitwiseAndKHR = 6403,
@@ -893,6 +918,7 @@ namespace nzsl
 		OpGroupLogicalAndKHR = 6406,
 		OpGroupLogicalOrKHR = 6407,
 		OpGroupLogicalXorKHR = 6408,
+		OpClampConvertFToSINTEL = 6424,
 		OpRoundFToTF32INTEL = 6426,
 		OpMaskedGatherINTEL = 6428,
 		OpMaskedScatterINTEL = 6429,
@@ -1047,6 +1073,8 @@ namespace nzsl
 		FPEncoding,
 		CooperativeVectorMatrixLayout,
 		ComponentType,
+		GatherModes,
+		AccessShape,
 		IdResultType,
 		IdResult,
 		IdMemorySemantics,
@@ -1127,6 +1155,7 @@ namespace nzsl
 		NoFusionALTERA = 0x800000,
 		LoopCountALTERA = 0x1000000,
 		MaxReinvocationDelayALTERA = 0x2000000,
+		MultipleWaitQueuesQCOM = 0x10000000,
 	};
 
 	enum class SpirvFunctionControl
@@ -1224,6 +1253,8 @@ namespace nzsl
 		Slang = 11,
 		Zig = 12,
 		Rust = 13,
+		Pred = 14,
+		ApilaJai = 15,
 	};
 
 	enum class SpirvExecutionModel
@@ -1315,6 +1346,8 @@ namespace nzsl
 		RoundingModeRTZ = 4463,
 		NonCoherentTileAttachmentReadQCOM = 4489,
 		TileShadingRateQCOM = 4490,
+		SubgroupSizeHalfQCOM = 4507,
+		SubgroupSizeFullQCOM = 4508,
 		EarlyAndLateFragmentTestsAMD = 5017,
 		StencilRefReplacingEXT = 5027,
 		CoalescingAMDX = 5069,
@@ -1345,6 +1378,7 @@ namespace nzsl
 		ShadingRateInterlockOrderedEXT = 5370,
 		ShadingRateInterlockUnorderedEXT = 5371,
 		Shader64BitIndexingEXT = 5427,
+		EarlyAndLateFragmentTestsEXT = 5452,
 		SharedLocalMemorySizeINTEL = 5618,
 		RoundingModeRTPINTEL = 5620,
 		RoundingModeRTNINTEL = 5621,
@@ -1470,6 +1504,33 @@ namespace nzsl
 		R8ui = 39,
 		R64ui = 40,
 		R64i = 41,
+		NV12QCOM = 4510,
+		NV12YQCOM = 4511,
+		NV12UVQCOM = 4512,
+		P010QCOM = 4513,
+		P010YQCOM = 4514,
+		P010UVQCOM = 4515,
+		TP10QCOM = 4516,
+		TP10YQCOM = 4517,
+		TP10UVQCOM = 4518,
+		UNORM_MIPI10QCOM = 4519,
+		UNORM_MIPI12QCOM = 4520,
+		UNSIGNED_MIPI10QCOM = 4521,
+		UNSIGNED_MIPI12QCOM = 4522,
+		CompressedRGBAQCOM = 4523,
+		CompressedRGBxQCOM = 4524,
+		CompressedNV12QCOM = 4525,
+		CompressedNV12YQCOM = 4526,
+		CompressedNV12UVQCOM = 4527,
+		CompressedP010QCOM = 4528,
+		CompressedP010YQCOM = 4529,
+		CompressedP010UVQCOM = 4530,
+		CompressedTP10QCOM = 4531,
+		CompressedTP10YQCOM = 4532,
+		CompressedTP10UVQCOM = 4533,
+		CompressedNV124RQCOM = 4534,
+		CompressedNV124RYQCOM = 4535,
+		CompressedNV124RUVQCOM = 4536,
 	};
 
 	enum class SpirvImageChannelOrder
@@ -1688,6 +1749,7 @@ namespace nzsl
 		BindlessImageNV = 5399,
 		BoundSamplerNV = 5400,
 		BoundImageNV = 5401,
+		CooperativeMatrixTransposeEXT = 5440,
 		SIMTCallINTEL = 5599,
 		ReferencedIndirectlyINTEL = 5602,
 		ClobberINTEL = 5607,
@@ -1754,6 +1816,7 @@ namespace nzsl
 		ConditionalINTEL = 6247,
 		CacheControlLoadINTEL = 6442,
 		CacheControlStoreINTEL = 6443,
+		IntrinsicSAMSUNG = 7040,
 	};
 
 	enum class SpirvBuiltIn
@@ -1831,6 +1894,7 @@ namespace nzsl
 		ShaderIndexAMDX = 5073,
 		SamplerHeapEXT = 5122,
 		ResourceHeapEXT = 5123,
+		HitInstanceLevelAMDX = 5190,
 		ViewportMaskNV = 5253,
 		SecondaryPositionNV = 5257,
 		SecondaryViewportMaskNV = 5258,
@@ -1886,6 +1950,7 @@ namespace nzsl
 		HitLSSRadiiNV = 5421,
 		ClusterIDNV = 5436,
 		CullMaskKHR = 6021,
+		DeviceBarrierExecutionValidINTEL = 6186,
 	};
 
 	enum class SpirvScope
@@ -2000,6 +2065,11 @@ namespace nzsl
 		CooperativeMatrixLayoutsARM = 4201,
 		Float8EXT = 4212,
 		Float8CooperativeMatrixEXT = 4213,
+		Float6EXT = 4228,
+		Float4EXT = 4229,
+		Float8UnsignedE8M0EXT = 4230,
+		MXInt8EXT = 4231,
+		BitcastExtractEXT = 4232,
 		FragmentShadingRateKHR = 4422,
 		SubgroupBallotKHR = 4423,
 		DrawParameters = 4427,
@@ -2036,6 +2106,12 @@ namespace nzsl
 		TileShadingQCOM = 4495,
 		CooperativeMatrixConversionQCOM = 4496,
 		TextureBlockMatch2QCOM = 4498,
+		BFloat16MulAddQCOM = 4504,
+		SubgroupSizeQCOM = 4506,
+		VectorImageOperationsQCOM = 4509,
+		MultipleWaitQueuesQCOM = 4539,
+		ImageGatherLinearQCOM = 4543,
+		ImageGatherExtendedModesQCOM = 4544,
 		Float16ImageAMD = 5008,
 		ImageGatherBiasLodAMD = 5009,
 		FragmentMaskAMD = 5010,
@@ -2055,6 +2131,8 @@ namespace nzsl
 		ConstantDataKHR = 5146,
 		PoisonFreezeKHR = 5156,
 		WeakLinkageAMD = 5181,
+		RayTracingMultiLevelAccelerationStructureAMDX = 5191,
+		RayQueryMultiLevelAccelerationStructureAMDX = 5192,
 		SampleMaskOverrideCoverageNV = 5249,
 		GeometryShaderPassthroughNV = 5251,
 		ShaderViewportIndexLayerEXT = 5254,
@@ -2110,14 +2188,20 @@ namespace nzsl
 		PushConstantBanksNV = 5423,
 		LongVectorEXT = 5425,
 		Shader64BitIndexingEXT = 5426,
-		CooperativeMatrixReductionsNV = 5430,
+		CooperativeMatrixConversionsEXT = 5429,
+		CooperativeMatrixReductionsEXT = 5430,
 		CooperativeMatrixConversionsNV = 5431,
-		CooperativeMatrixPerElementOperationsNV = 5432,
+		CooperativeMatrixPerElementOperationsEXT = 5432,
 		CooperativeMatrixTensorAddressingNV = 5433,
 		CooperativeMatrixBlockLoadsNV = 5434,
 		CooperativeVectorTrainingNV = 5435,
 		RayTracingClusterAccelerationStructureNV = 5437,
+		CooperativeMatrixGetCoordinateEXT = 5438,
 		TensorAddressingNV = 5439,
+		CooperativeMatrixDecodeVectorNV = 5447,
+		ShaderEarlyAndLateFragmentTestsEXT = 5453,
+		CooperativeVectorEXT = 5454,
+		CooperativeVectorTrainingEXT = 5455,
 		SubgroupShuffleINTEL = 5568,
 		SubgroupBufferBlockIOINTEL = 5569,
 		SubgroupImageBlockIOINTEL = 5570,
@@ -2179,7 +2263,7 @@ namespace nzsl
 		AtomicFloat16AddEXT = 6095,
 		DebugInfoModuleINTEL = 6114,
 		BFloat16ConversionINTEL = 6115,
-		SplitBarrierINTEL = 6141,
+		SplitBarrierEXT = 6141,
 		ArithmeticFenceEXT = 6144,
 		FPGAClusterAttributesV2ALTERA = 6150,
 		FPGAKernelAttributesv2INTEL = 6161,
@@ -2187,9 +2271,16 @@ namespace nzsl
 		FPMaxErrorINTEL = 6169,
 		FPGALatencyControlALTERA = 6171,
 		FPGAArgumentInterfacesALTERA = 6174,
+		DeviceBarrierINTEL = 6185,
 		GlobalVariableHostAccessINTEL = 6187,
 		GlobalVariableFPGADecorationsALTERA = 6189,
+		SubgroupBitcastShuffleINTEL = 6207,
+		Float8MatrixMultiplyAccumulateINTEL = 6209,
+		Float4MatrixMultiplyAccumulateINTEL = 6210,
+		FloatConversionsFToFINTEL = 6215,
+		FloatConversionsFToSINTEL = 6216,
 		SubgroupBufferPrefetchINTEL = 6220,
+		BFloat16ArithmeticEXT = 6226,
 		Subgroup2DBlockIOINTEL = 6228,
 		Subgroup2DBlockTransformINTEL = 6229,
 		Subgroup2DBlockTransposeINTEL = 6230,
@@ -2198,8 +2289,14 @@ namespace nzsl
 		UntypedVariableLengthArrayINTEL = 6243,
 		SpecConditionalINTEL = 6245,
 		FunctionVariantsINTEL = 6246,
+		AtomicBFloat16AddINTEL = 6255,
+		AtomicBFloat16MinMaxINTEL = 6256,
 		PredicatedIOINTEL = 6257,
+		AtomicInt16CompareExchangeINTEL = 6260,
+		Int16AtomicsINTEL = 6261,
+		AtomicBFloat16LoadStoreINTEL = 6262,
 		RoundedDivideSqrtINTEL = 6265,
+		PauseINTEL = 6266,
 		GroupUniformArithmeticKHR = 6400,
 		TensorFloat32RoundingINTEL = 6425,
 		MaskedGatherScatterINTEL = 6427,
@@ -2210,6 +2307,7 @@ namespace nzsl
 		DotProductFloat16AccFloat16VALVE = 6913,
 		DotProductBFloat16AccVALVE = 6914,
 		DotProductFloat8AccFloat32VALVE = 6915,
+		IntrinsicSAMSUNG = 7041,
 	};
 
 	enum class SpirvRayQueryIntersection
@@ -2282,6 +2380,7 @@ namespace nzsl
 		None = 0x0000,
 		TensorView = 0x0001,
 		DecodeFunc = 0x0002,
+		DecodeVectorFunc = 0x0004,
 	};
 
 	enum class SpirvInitializationModeQualifier
@@ -2329,6 +2428,12 @@ namespace nzsl
 		MatrixBPackedFloat16INTEL = 0x800,
 		MatrixAPackedBFloat16INTEL = 0x1000,
 		MatrixBPackedBFloat16INTEL = 0x2000,
+		MatrixAPackedFloat8E4M3INTEL = 0x4000,
+		MatrixBPackedFloat8E4M3INTEL = 0x8000,
+		MatrixAPackedFloat8E5M2INTEL = 0x10000,
+		MatrixBPackedFloat8E5M2INTEL = 0x20000,
+		MatrixAPackedFloat4E2M1INTEL = 0x40000,
+		MatrixBPackedFloat4E2M1INTEL = 0x80000,
 	};
 
 	enum class SpirvFPEncoding
@@ -2336,33 +2441,54 @@ namespace nzsl
 		BFloat16KHR = 0,
 		Float8E4M3EXT = 4214,
 		Float8E5M2EXT = 4215,
+		Float6E2M3EXT = 4223,
+		Float6E3M2EXT = 4224,
+		Float4E2M1EXT = 4225,
+		Float8UnsignedE8M0EXT = 4226,
+		MXInt8EXT = 4227,
 	};
 
 	enum class SpirvCooperativeVectorMatrixLayout
 	{
-		RowMajorNV = 0,
-		ColumnMajorNV = 1,
-		InferencingOptimalNV = 2,
-		TrainingOptimalNV = 3,
+		RowMajorEXT = 0,
+		ColumnMajorEXT = 1,
+		InferencingOptimalEXT = 2,
+		TrainingOptimalEXT = 3,
 	};
 
 	enum class SpirvComponentType
 	{
-		Float16NV = 0,
-		Float32NV = 1,
-		Float64NV = 2,
-		SignedInt8NV = 3,
-		SignedInt16NV = 4,
-		SignedInt32NV = 5,
-		SignedInt64NV = 6,
-		UnsignedInt8NV = 7,
-		UnsignedInt16NV = 8,
-		UnsignedInt32NV = 9,
-		UnsignedInt64NV = 10,
-		SignedInt8PackedNV = 1000491000,
-		UnsignedInt8PackedNV = 1000491001,
-		FloatE4M3NV = 1000491002,
-		FloatE5M2NV = 1000491003,
+		Float16EXT = 0,
+		Float32EXT = 1,
+		Float64EXT = 2,
+		SignedInt8EXT = 3,
+		SignedInt16EXT = 4,
+		SignedInt32EXT = 5,
+		SignedInt64EXT = 6,
+		UnsignedInt8EXT = 7,
+		UnsignedInt16EXT = 8,
+		UnsignedInt32EXT = 9,
+		UnsignedInt64EXT = 10,
+		SignedInt8PackedEXT = 1000491000,
+		UnsignedInt8PackedEXT = 1000491001,
+		FloatE4M3EXT = 1000491002,
+		FloatE5M2EXT = 1000491003,
+	};
+
+	enum class SpirvGatherModes
+	{
+		Gather4x1QCOM = 0,
+		GatherDQCOM = 1,
+		GatherH2QCOM = 2,
+		GatherV2QCOM = 3,
+	};
+
+	enum class SpirvAccessShape
+	{
+		AccessShape2x1QCOM = 0,
+		AccessShape3x1QCOM = 1,
+		AccessShape4x1QCOM = 2,
+		AccessShape2x2QCOM = 3,
 	};
 
 	enum class SpirvTensorOperands
@@ -2400,6 +2526,7 @@ namespace nzsl
 	};
 
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvAccessQualifier kind);
+	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvAccessShape kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvAddressingModel kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvBuiltIn kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvCapability kind);
@@ -2416,6 +2543,7 @@ namespace nzsl
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvFPOperationMode kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvFPRoundingMode kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvFunctionParameterAttribute kind);
+	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvGatherModes kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvGroupOperation kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvHostAccessQualifier kind);
 	NZSL_API std::pair<const SpirvOperand*, std::size_t> GetSpirvExtraOperands(SpirvImageChannelDataType kind);
@@ -2445,6 +2573,7 @@ namespace nzsl
 	NZSL_API const SpirvGlslStd450Instruction* GetSpirvGlslStd450Instruction(std::uint16_t op);
 
 	NZSL_API std::string_view ToString(SpirvAccessQualifier value);
+	NZSL_API std::string_view ToString(SpirvAccessShape value);
 	NZSL_API std::string_view ToString(SpirvAddressingModel value);
 	NZSL_API std::string_view ToString(SpirvBuiltIn value);
 	NZSL_API std::string_view ToString(SpirvCapability value);
@@ -2461,6 +2590,7 @@ namespace nzsl
 	NZSL_API std::string_view ToString(SpirvFPOperationMode value);
 	NZSL_API std::string_view ToString(SpirvFPRoundingMode value);
 	NZSL_API std::string_view ToString(SpirvFunctionParameterAttribute value);
+	NZSL_API std::string_view ToString(SpirvGatherModes value);
 	NZSL_API std::string_view ToString(SpirvGroupOperation value);
 	NZSL_API std::string_view ToString(SpirvHostAccessQualifier value);
 	NZSL_API std::string_view ToString(SpirvImageChannelDataType value);
@@ -2519,7 +2649,7 @@ namespace Nz
 	template<>
 	struct EnumAsFlags<nzsl::SpirvLoopControl>
 	{
-		static constexpr nzsl::SpirvLoopControl max = nzsl::SpirvLoopControl::MaxReinvocationDelayALTERA;
+		static constexpr nzsl::SpirvLoopControl max = nzsl::SpirvLoopControl::MultipleWaitQueuesQCOM;
 
 		static constexpr bool AutoFlag = false;
 	};
@@ -2609,7 +2739,7 @@ namespace Nz
 	template<>
 	struct EnumAsFlags<nzsl::SpirvTensorAddressingOperands>
 	{
-		static constexpr nzsl::SpirvTensorAddressingOperands max = nzsl::SpirvTensorAddressingOperands::DecodeFunc;
+		static constexpr nzsl::SpirvTensorAddressingOperands max = nzsl::SpirvTensorAddressingOperands::DecodeVectorFunc;
 
 		static constexpr bool AutoFlag = false;
 	};
@@ -2618,7 +2748,7 @@ namespace Nz
 	template<>
 	struct EnumAsFlags<nzsl::SpirvMatrixMultiplyAccumulateOperands>
 	{
-		static constexpr nzsl::SpirvMatrixMultiplyAccumulateOperands max = nzsl::SpirvMatrixMultiplyAccumulateOperands::MatrixBPackedBFloat16INTEL;
+		static constexpr nzsl::SpirvMatrixMultiplyAccumulateOperands max = nzsl::SpirvMatrixMultiplyAccumulateOperands::MatrixBPackedFloat4E2M1INTEL;
 
 		static constexpr bool AutoFlag = false;
 	};
